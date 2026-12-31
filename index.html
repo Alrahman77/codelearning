@@ -1,10 +1,8 @@
-
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>المنقذ | فاهم مش حافظ — تقنيات التشفير والمصادقة (HTTPS / TLS)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -99,7 +97,7 @@
       background-color: var(--bg-body);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.7;
+      line-height: 1.65;
       transition: background-color var(--transition), color var(--transition);
       background-image:
         linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -121,25 +119,25 @@
     .header-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       cursor: pointer;
       text-decoration: none;
       color: inherit;
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), #6366f1);
       display: grid;
@@ -149,7 +147,7 @@
     }
 
     .brand-text h1 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       line-height: 1.2;
       display: flex;
@@ -169,39 +167,40 @@
 
     .brand-text span { font-size: 0.78rem; color: var(--text-secondary); display: block; }
 
-    .header-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
 
     .btn-icon {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.9rem;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition);
+      white-space: nowrap;
     }
 
     .btn-icon:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.25rem 2.5rem; }
 
-    .view { display: none; animation: fadeUp 0.35s ease forwards; }
+    .view { display: none; animation: fadeUp 0.3s ease forwards; }
     .view.active { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     /* Welcome */
     .welcome-wrapper {
-      min-height: calc(100vh - 140px);
+      min-height: calc(100vh - 130px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -214,7 +213,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 3rem 2.25rem;
+      padding: 2.75rem 2rem;
       text-align: center;
       box-shadow: var(--shadow-lg);
       position: relative;
@@ -233,10 +232,10 @@
     }
 
     .welcome-emblem {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 1.5rem;
-      border-radius: 24px;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.35rem;
+      border-radius: 22px;
       background: linear-gradient(135deg, var(--accent), #6366f1);
       display: grid;
       place-items: center;
@@ -257,21 +256,21 @@
       border: 1px solid var(--border-strong);
     }
 
-    .welcome-card h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 900; margin-bottom: 0.75rem; line-height: 1.3; }
-    .welcome-card p { color: var(--text-secondary); font-size: 1.05rem; max-width: 480px; margin: 0 auto 2rem; }
+    .welcome-card h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); font-weight: 900; margin-bottom: 0.75rem; line-height: 1.3; }
+    .welcome-card p { color: var(--text-secondary); font-size: 1.02rem; max-width: 480px; margin: 0 auto 1.85rem; }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      padding: 0.95rem 2rem;
+      padding: 0.9rem 1.9rem;
       border-radius: 14px;
       border: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-strong));
       color: #ffffff;
       font-family: var(--font-sans);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 25px var(--accent-glow);
@@ -281,14 +280,14 @@
     .btn-primary:hover { transform: translateY(-2px); }
 
     .welcome-meta {
-      margin-top: 1.75rem;
-      padding-top: 1.25rem;
+      margin-top: 1.6rem;
+      padding-top: 1.15rem;
       border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-secondary);
     }
 
@@ -299,10 +298,10 @@
       justify-content: space-between;
       gap: 1rem;
       flex-wrap: wrap;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
-    .section-head h2 { font-size: 1.7rem; font-weight: 900; }
+    .section-head h2 { font-size: 1.65rem; font-weight: 900; }
     .section-head p { color: var(--text-secondary); margin-top: 0.25rem; }
 
     .lessons-grid {
@@ -315,11 +314,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 1.65rem;
+      padding: 1.55rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.15rem;
       transition: all var(--transition);
     }
 
@@ -341,8 +340,8 @@
     .status-progress { background: var(--warning-bg); color: var(--warning); }
     .status-new { background: var(--purple-bg); color: var(--purple); }
 
-    .lesson-card h3 { font-size: 1.25rem; font-weight: 800; margin: 0.75rem 0 0.45rem; }
-    .lesson-card p { font-size: 0.95rem; color: var(--text-secondary); }
+    .lesson-card h3 { font-size: 1.22rem; font-weight: 800; margin: 0.65rem 0 0.4rem; }
+    .lesson-card p { font-size: 0.94rem; color: var(--text-secondary); }
 
     .progress-bar-wrap {
       width: 100%;
@@ -360,7 +359,7 @@
       transition: width 0.4s ease;
     }
 
-    .lesson-footer { display: flex; flex-direction: column; gap: 0.75rem; }
+    .lesson-footer { display: flex; flex-direction: column; gap: 0.7rem; }
     .lesson-meta-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-secondary); }
 
     .btn-lesson {
@@ -376,36 +375,35 @@
       cursor: pointer;
     }
 
-    .btn-lesson:hover { opacity: 0.92; }
-
     /* Lesson View */
     .lesson-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
-    .lesson-title-group { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
-    .lesson-title-group h2 { font-size: 1.35rem; font-weight: 900; }
+    .lesson-title-group { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .lesson-title-group h2 { font-size: 1.3rem; font-weight: 900; }
 
-    .stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-bottom: 1.25rem; }
+    .stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
 
     .step-pill {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 0.55rem 0.6rem;
+      padding: 0.5rem 0.6rem;
       cursor: pointer;
       text-align: right;
       transition: all var(--transition);
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.1rem;
       font-family: var(--font-sans);
       color: var(--text-secondary);
+      flex-shrink: 0;
     }
 
     .step-pill:hover { border-color: var(--accent); }
@@ -413,27 +411,28 @@
     .step-pill.completed:not(.active) { border-color: rgba(34, 197, 94, 0.45); }
 
     .step-pill-num {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.35rem;
     }
 
     .step-pill.completed .step-pill-num::after { content: "✓"; color: var(--success); font-weight: 900; }
     .step-pill-label { font-size: 0.78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .lesson-workspace { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.25rem; align-items: stretch; }
+    .lesson-workspace { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.15rem; align-items: stretch; }
 
     .stage-panel {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 1.15rem;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.75rem;
       box-shadow: var(--shadow-lg);
     }
 
@@ -443,7 +442,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
@@ -451,12 +450,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.25rem 0.7rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
       background: var(--bg-stage);
       border: 1px solid var(--border-color);
       font-weight: 700;
       color: var(--text-primary);
+      font-size: 0.8rem;
     }
 
     .dot-pulse {
@@ -493,48 +493,48 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 1.5rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.9rem;
       box-shadow: var(--shadow-lg);
     }
 
     .step-tag {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      padding: 0.25rem 0.75rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
       background: var(--accent-glow);
       color: var(--accent);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.5rem;
     }
 
-    .narrative-panel h3 { font-size: 1.35rem; font-weight: 900; margin-bottom: 0.75rem; line-height: 1.35; }
-    .narrative-body { color: var(--text-secondary); font-size: 0.98rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .narrative-panel h3 { font-size: 1.28rem; font-weight: 900; margin-bottom: 0.6rem; line-height: 1.35; }
+    .narrative-body { color: var(--text-secondary); font-size: 0.96rem; display: flex; flex-direction: column; gap: 0.6rem; }
     .narrative-body strong { color: var(--text-primary); }
 
     .interactive-mini-box {
-      margin-top: 0.75rem;
-      padding: 0.85rem 1rem;
+      margin-top: 0.65rem;
+      padding: 0.75rem 0.9rem;
       border-radius: 12px;
       background: var(--bg-stage);
       border: 1px solid var(--border-color);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
-    .mini-toggle-group { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .mini-toggle-group { display: flex; gap: 0.5rem; margin-top: 0.45rem; flex-wrap: wrap; }
 
     .mini-btn {
-      padding: 0.48rem 0.85rem;
+      padding: 0.45rem 0.8rem;
       border-radius: 8px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -546,14 +546,15 @@
       background: linear-gradient(135deg, var(--accent-glow), transparent);
       border-right: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 0.9rem 1rem;
-      font-size: 0.9rem;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.88rem;
     }
 
-    .salvager-tip-title { font-weight: 800; color: var(--accent); margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.4rem; }
+    .salvager-tip-title { font-weight: 800; color: var(--accent); margin-bottom: 0.15rem; display: flex; align-items: center; gap: 0.4rem; }
 
+    /* Control Bar (Desktop) */
     .control-bar {
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
@@ -564,6 +565,7 @@
       flex-wrap: wrap;
       gap: 0.85rem;
       box-shadow: var(--shadow-lg);
+      position: relative;
     }
 
     .control-buttons { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
@@ -571,8 +573,9 @@
     .ctrl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.15rem;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
       border-radius: 12px;
       border: 1px solid var(--border-color);
       background: var(--bg-stage);
@@ -581,9 +584,10 @@
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
     .ctrl-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); border-color: transparent; color: #fff; }
     .ctrl-btn.playing { background: linear-gradient(135deg, var(--warning), #ea580c); border-color: transparent; color: #fff; }
 
@@ -601,23 +605,150 @@
       .stepper { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* Mobile Vertical Diagram Mode */
+    /* =========================================================
+       MOBILE ULTRA-COMPACT + FIXED CONTROL BAR (<= 768px)
+    ========================================================= */
     @media (max-width: 768px) {
-      .container { padding: 1rem 0.75rem 2.25rem; }
-      .stage-panel { padding: 0.75rem; border-radius: var(--radius-md); }
-      .svg-canvas-wrap { aspect-ratio: 420 / 740; }
-      .narrative-panel { padding: 1.15rem; border-radius: var(--radius-md); }
-      .lesson-title-group h2 { font-size: 1.15rem; }
-      .control-bar { padding: 0.75rem; justify-content: center; }
-      .control-buttons { width: 100%; justify-content: center; }
-      .ctrl-btn { padding: 0.6rem 0.9rem; font-size: 0.86rem; }
+      .header-inner { padding: 0.5rem 0.75rem; }
+      .brand-logo { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-text h1 { font-size: 0.96rem; }
+      .brand-text span { display: none; }
+      .btn-icon { padding: 0.36rem 0.7rem; font-size: 0.78rem; }
+
+      .container { padding: 0.6rem 0.65rem 1.5rem; }
+
+      /* Leave room for fixed bottom bar inside lesson view */
+      #view-lesson {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+
+      .lesson-topbar {
+        margin-bottom: 0.45rem;
+        gap: 0.45rem;
+      }
+      .lesson-title-group { gap: 0.45rem; }
+      .lesson-title-group h2 { font-size: 0.96rem; line-height: 1.25; }
+      #lessonProgressBadge { font-size: 0.74rem; padding: 0.18rem 0.55rem; }
+
+      /* Single-row horizontal scrollable stepper to save ~110px */
+      .stepper {
+        display: flex;
+        overflow-x: auto;
+        gap: 0.4rem;
+        margin-bottom: 0.55rem;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .stepper::-webkit-scrollbar { display: none; }
+
+      .step-pill {
+        min-width: 104px;
+        max-width: 124px;
+        padding: 0.34rem 0.55rem;
+        border-radius: 10px;
+      }
+      .step-pill-num { font-size: 0.66rem; }
+      .step-pill-label { font-size: 0.74rem; }
+
+      .lesson-workspace { gap: 0.6rem; }
+
+      .stage-panel {
+        padding: 0.5rem;
+        gap: 0.4rem;
+        border-radius: 14px;
+      }
+      .stage-header { font-size: 0.75rem; }
+      .stage-badge { font-size: 0.72rem; padding: 0.15rem 0.5rem; }
+
+      /* Compact vertical SVG so diagram + text appear together with minimal scroll */
+      .svg-canvas-wrap {
+        aspect-ratio: 420 / 562;
+        max-height: 44dvh;
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        border-radius: 12px;
+      }
+
+      .narrative-panel {
+        padding: 0.85rem 0.9rem;
+        gap: 0.65rem;
+        border-radius: 14px;
+      }
+      .step-tag { font-size: 0.7rem; padding: 0.15rem 0.55rem; margin-bottom: 0.3rem; }
+      .narrative-panel h3 { font-size: 1.04rem; margin-bottom: 0.35rem; }
+      .narrative-body { font-size: 0.88rem; line-height: 1.55; gap: 0.4rem; }
+
+      .interactive-mini-box { margin-top: 0.45rem; padding: 0.6rem 0.75rem; font-size: 0.82rem; }
+      .mini-btn { padding: 0.38rem 0.65rem; font-size: 0.78rem; }
+
+      .salvager-tip { padding: 0.65rem 0.75rem; font-size: 0.82rem; line-height: 1.5; }
+
+      /* Fixed Bottom Action Bar on Mobile */
+      .control-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        margin: 0;
+        border-radius: 16px 16px 0 0;
+        border-bottom: none;
+        border-left: none;
+        border-right: none;
+        padding: 0.55rem 0.65rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+        gap: 0;
+      }
+
+      .control-buttons {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.4rem;
+      }
+
+      .ctrl-btn {
+        flex: 1;
+        padding: 0.6rem 0.4rem;
+        font-size: 0.8rem;
+        border-radius: 10px;
+        gap: 0.25rem;
+      }
+
+      /* Reset stays compact icon-only so all 4 buttons fit effortlessly on 1 row */
+      #resetLessonBtn {
+        flex: 0 0 auto;
+        padding: 0.6rem 0.75rem;
+      }
+      #resetLessonBtn .ctrl-label {
+        display: none;
+      }
+
+      /* Turn autoplay bar into an ultra-slim top edge indicator on the fixed bar */
+      .ctrl-status {
+        position: static;
+      }
+      #controlStatusText {
+        display: none;
+      }
+      .autoplay-bar {
+        position: absolute;
+        top: 0;
+        left: 14px;
+        right: 14px;
+        width: auto;
+        height: 3px;
+        border: none;
+        background: transparent;
+      }
     }
 
     @media (max-width: 580px) {
-      .stepper { grid-template-columns: repeat(2, 1fr); }
-      .welcome-card { padding: 2rem 1.25rem; }
-      .header-inner { padding: 0.75rem 1rem; }
-      .brand-text span { display: none; }
+      .welcome-card { padding: 1.85rem 1.15rem; }
       .lessons-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -628,7 +759,7 @@
     <div class="header-inner">
       <a class="brand" href="#welcome" id="brandHomeBtn" title="العودة للرئيسية">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2.2"/>
             <circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/>
             <path d="M12 3v5M12 16v5M3 12h5M16 12h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
@@ -641,11 +772,11 @@
       </a>
 
       <div class="header-actions">
-        <button class="btn-icon" id="navLessonsBtn" style="display:none;">
+        <button type="button" class="btn-icon" id="navLessonsBtn" style="display:none;">
           <span>📚</span>
-          <span>قائمة الدروس</span>
+          <span>الدروس</span>
         </button>
-        <button class="btn-icon" id="themeToggleBtn" aria-label="تبديل المظهر">
+        <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="تبديل المظهر">
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">وضع نهاري</span>
         </button>
@@ -659,7 +790,7 @@
       <div class="welcome-wrapper">
         <div class="welcome-card">
           <div class="welcome-emblem" aria-hidden="true">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
               <path d="M12 2L4 5.5v5.8c0 5.1 3.4 9.8 8 11.2 4.6-1.4 8-6.1 8-11.2V5.5L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
               <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -704,7 +835,7 @@
         <div class="lesson-title-group">
           <button type="button" class="btn-icon" id="backToLessonsBtn">
             <span>➡</span>
-            <span>كل الدروس</span>
+            <span>الدروس</span>
           </button>
           <h2 id="activeLessonTitle"></h2>
         </div>
@@ -720,7 +851,7 @@
               <span class="dot-pulse"></span>
               <span id="stageSceneLabel">المشهد الافتتاحي</span>
             </div>
-            <span class="mono" id="stageProtocolTag" style="font-size:0.8rem; color: var(--accent);"></span>
+            <span class="mono" id="stageProtocolTag" style="font-size:0.78rem; color: var(--accent);"></span>
           </div>
 
           <div class="svg-canvas-wrap">
@@ -776,9 +907,9 @@
             <span>➡</span>
             <span>السابق</span>
           </button>
-          <button type="button" class="ctrl-btn" id="resetLessonBtn">
+          <button type="button" class="ctrl-btn" id="resetLessonBtn" title="إعادة ضبط الدرس" aria-label="إعادة ضبط الدرس">
             <span>↺</span>
-            <span>إعادة ضبط</span>
+            <span class="ctrl-label">إعادة ضبط</span>
           </button>
         </div>
 
@@ -819,12 +950,11 @@
             protocolTag: 'facebook.com ➔ ؟',
             sceneLabel: 'المشهد الافتتاحي',
             body: `
-              <p>تخيل أنك كتبت <strong>facebook.com</strong> في شريط العنوان وضغطت إدخال. المتصفح الآن يريد إرسال طلب عبر الإنترنت إلى خادم Facebook ليُحضر لك الصفحة.</p>
-              <p>لكن شبكة الإنترنت ليست سلكاً مباشراً بينك وبين Facebook؛ بل تمر بياناتك عبر موجات واي فاي وموزعات وشبكات متعددة.</p>
-              <p>هنا يطرح المتصفح سؤالين حاسمين قبل إرسال كلمة مرورك: <strong>هل القناة سرية؟ وهل هذا الخادم هو Facebook الحقيقي فعلاً؟</strong></p>
+              <p>كتبت <strong>facebook.com</strong> في المتصفح وتريد جلب الصفحة عبر شبكة الإنترنت العامة المكونة من موزعات وشبكات متعددة.</p>
+              <p>قبل إرسال كلمة مرورك، يطرح المتصفح سؤالين حاسمين: <strong>هل القناة سرية؟ وهل هذا الخادم هو Facebook الحقيقي؟</strong></p>
             `,
-            tip: 'قبل أن تفتح أي صفحة حساسة، تذكّر أن الإنترنت مكان عام؛ لذا نحتاج لطبقة حماية تحفظ السرية وتُثبت الهوية.',
-            caption: 'المستخدم يطلب facebook.com — المتصفح يستعد للتواصل عبر شبكة عامة مفتوحة'
+            tip: 'الإنترنت شبكة عامة؛ لذا نحتاج طبقة حماية تحفظ السرية وتُثبت الهوية قبل أي تبادل حساس.',
+            caption: 'المستخدم يطلب facebook.com — المتصفح يستعد للتواصل عبر شبكة عامة'
           },
           {
             id: 1,
@@ -832,15 +962,14 @@
             tag: 'الخطوة 1 • لماذا TLS؟',
             title: 'لماذا نحمي HTTP بـ TLS؟',
             protocolTag: 'HTTP ⚠️ vs HTTPS 🔒',
-            sceneLabel: 'الخطوة 1: مخاطر النقل غير المشفر',
+            sceneLabel: 'الخطوة 1: مخاطر النقل المكشوف',
             hasInteractiveHttpToggle: true,
             body: `
-              <p>بروتوكول <strong>HTTP</strong> التقليدي ينقل البيانات كنص واضح مكشوف (Plaintext). أي متنصت على نفس الشبكة يمكنه قراءة ما تكتب — مثل كلمة مرورك — أو حتى تعديل الصفحة!</p>
-              <p>لهذا نضيف طبقة <strong>TLS (أمان طبقة النقل)</strong> لتحويل HTTP إلى <strong>HTTPS</strong>، وتحقيق 3 أهداف:</p>
-              <p>• <strong>السرية:</strong> تشفير البيانات فلا يفهمها المتنصت.<br>• <strong>المصادقة:</strong> التأكد من هوية الخادم.<br>• <strong>السلامة:</strong> منع العبث بالرسالة في الطريق.</p>
+              <p>بروتوكول <strong>HTTP</strong> ينقل البيانات كنص واضح مكشوف يمكن لأي متنصت قراءته أو تعديله!</p>
+              <p>إضافة طبقة <strong>TLS</strong> تحوله إلى <strong>HTTPS</strong> لتحقيق 3 أهداف: <strong>السرية</strong> (تشفير)، <strong>المصادقة</strong> (إثبات الهوية)، و<strong>السلامة</strong> (منع العبث).</p>
             `,
-            tip: 'بروتوكول HTTP وحده مثل إرسال بطاقة بريدية مكشوفة يقرأها ساعي البريد؛ أما TLS فيضعها في صندوق فولاذي مقفل.',
-            caption: 'بدون TLS يقرأ المتنصت البيانات بوضوح — ومع TLS تتحول لرموز غير مفهومة'
+            tip: 'HTTP وحده مثل بطاقة بريدية مكشوفة؛ أما TLS فيضع رسالتك داخل صندوق فولاذي مقفل.',
+            caption: 'بدون TLS يقرأ المتنصت البيانات — ومع TLS تتحول لرموز مشفرة'
           },
           {
             id: 2,
@@ -848,14 +977,13 @@
             tag: 'الخطوة 2 • التشفير غير المتماثل',
             title: 'التشفير غير المتماثل (المفتاح العام والخاص)',
             protocolTag: 'Public Key 🔑 / Private Key 🔐',
-            sceneLabel: 'الخطوة 2: أساس المصادقة الأولية',
+            sceneLabel: 'الخطوة 2: المصادقة الأولية',
             body: `
-              <p>في مرحلة التعارف والمصادقة الأولى، لا يملك المتصفح والخادم كلمة سر مشتركة بعد. كيف يتفقان بأمان على شبكة مراقبة؟ هنا يأتي دور <strong>التشفير غير المتماثل</strong>.</p>
-              <p>يمتلك الخادم زوجاً من المفاتيح المرتبطة رياضياً:</p>
-              <p>• <strong>مفتاح عام (Public Key):</strong> يوزعه للجميع؛ يُستخدم لقفل الرسالة (أو التحقق من التوقيع).<br>• <strong>مفتاح خاص (Private Key):</strong> سري للغاية ولا يغادر الخادم أبداً؛ وهو الوحيد القادر على فك ما أُقفل بالمفتاح العام.</p>
+              <p>في بداية التعارف لا توجد كلمة سر مشتركة بعد؛ لذا نستخدم <strong>التشفير غير المتماثل</strong> عبر زوج مفاتيح:</p>
+              <p>• <strong>مفتاح عام (Public):</strong> يُوزَّع للجميع لقفل الرسائل.<br>• <strong>مفتاح خاص (Private):</strong> سري داخل الخادم فقط وهو الوحيد القادر على الفتح.</p>
             `,
-            tip: 'المفتاح العام يشبه قفلاً مفتوحاً توزعه على الناس ليقفلوا به صناديقهم، والمفتاح الخاص هو مفتاحك السري الوحيد الذي يفتحها!',
-            caption: 'المفتاح العام للجميع للقفل — والمفتاح الخاص يبقى سرياً داخل خادم Facebook'
+            tip: 'المفتاح العام كقفل مفتوح توزعه للناس، والمفتاح الخاص هو مفتاحك السري الوحيد الذي يفتحه!',
+            caption: 'المفتاح العام للجميع للقفل — والمفتاح الخاص سري داخل الخادم'
           },
           {
             id: 3,
@@ -865,12 +993,11 @@
             protocolTag: 'Certificate Authority ✔',
             sceneLabel: 'الخطوة 3: فحص الشهادة الرقمية',
             body: `
-              <p>يرسل المتصفح تحية البداية ويطالب الخادم بإثبات أنه Facebook الحقيقي. يرد الخادم بتقديم <strong>الشهادة الرقمية (Digital Certificate)</strong>.</p>
-              <p>يفحص المتصفح الشهادة بدقة عبر 3 اختبارات سريعة:</p>
-              <p>1️⃣ هل الشهادة تخص النطاق <span class="mono">*.facebook.com</span>؟<br>2️⃣ هل تاريخ صلاحيتها سارٍ؟<br>3️⃣ هل هي موقّعة رقمياً من <strong>جهة موثوقة (CA)</strong> يعرفها المتصفح مسبقاً؟</p>
+              <p>يطالب المتصفح الخادم بإثبات هويته، فيرد الخادم بتقديم <strong>الشهادة الرقمية</strong> ليفحصها المتصفح:</p>
+              <p>1️⃣ تخص النطاق <span class="mono">*.facebook.com</span>.<br>2️⃣ صلاحيتها سارية.<br>3️⃣ موقّعة من <strong>جهة موثوقة (CA)</strong> يثق بها المتصفح.</p>
             `,
-            tip: 'الشهادة الرقمية هي جواز سفر الموقع الإلكتروني؛ وتوقيع الجهة الموثوقة (CA) هو ختم الحكومة الذي يثبت أن الجواز غير مزور.',
-            caption: 'خادم Facebook يرسل الشهادة الرقمية — والمتصفح يفحص النطاق وتوقيع الجهة الموثوقة'
+            tip: 'الشهادة الرقمية هي جواز سفر الموقع؛ وتوقيع الجهة الموثوقة (CA) هو الختم الرسمي ضد التزوير.',
+            caption: 'خادم Facebook يرسل الشهادة — والمتصفح يفحص النطاق وتوقيع CA'
           },
           {
             id: 4,
@@ -878,14 +1005,13 @@
             tag: 'الخطوة 4 • إتمام المصافحة',
             title: 'الاتفاق على مفاتيح الجلسة المشتركة',
             protocolTag: 'TLS Handshake Complete ✔',
-            sceneLabel: 'الخطوة 4: توليد مفاتيح الجلسة',
+            sceneLabel: 'الخطوة 4: توليد مفتاح الجلسة',
             body: `
-              <p>بعدما اطمأن المتصفح لهوية Facebook، يتعاون الطرفان عبر آلية تبادل المفاتيح الآمنة (المحمية بالتشفير غير المتماثل) لتوليد أو تبادل <strong>مفتاح جلسة مشترك (Session Key)</strong>.</p>
-              <p>العبقرية هنا أن كلا الطرفين يصبح لديه نفس المفتاح السري المشترك للجلسة، دون أن يمر هذا المفتاح مكشوفاً عبر الشبكة أبداً!</p>
-              <p>بهذه الخطوة تكتمل <strong>مصافحة TLS (TLS Handshake)</strong> ويظهر القفل الآمن بجانب الرابط.</p>
+              <p>بعد التأكد من هوية Facebook، يتعاون الطرفان عبر آلية آمنة (محمية بالتشفير غير المتماثل) للحصول على نفس <strong>مفتاح الجلسة المشترك</strong> دون كشفه على الشبكة.</p>
+              <p>هنا تكتمل <strong>مصافحة TLS</strong> ويظهر القفل الآمن بجانب الرابط.</p>
             `,
-            tip: 'انتهى دور التعارف! الآن يملك المتصفح والخادم نفس «كلمة السر المؤقتة» الخاصة بهذه الجلسة فقط.',
-            caption: 'توليد مفتاح الجلسة المشترك لدى المتصفح والخادم — اكتملت المصافحة بنجاح!'
+            tip: 'انتهى التعارف! الآن يملك المتصفح والخادم نفس «كلمة السر المؤقتة» الخاصة بهذه الجلسة.',
+            caption: 'توليد مفتاح الجلسة المشترك — اكتملت المصافحة بنجاح!'
           },
           {
             id: 5,
@@ -893,14 +1019,13 @@
             tag: 'الخطوة 5 • عرض Facebook',
             title: 'ظهور صفحة Facebook والانتقال للتشفير المتماثل',
             protocolTag: '🔒 https://facebook.com',
-            sceneLabel: 'الخطوة 5: تدفق البيانات بالتشفير المتماثل',
+            sceneLabel: 'الخطوة 5: تدفق البيانات السريع',
             body: `
-              <p>بمجرد انتهاء المصافحة، يبدأ تدفق البيانات الفعلية وتظهر <strong>صفحة Facebook</strong> بأمان! لكن الآن يتم التشفير وفك التشفير باستخدام <strong>التشفير المتماثل (Symmetric Encryption)</strong> عبر مفتاح الجلسة الواحد.</p>
-              <p><strong>لماذا لم نكمل بالتشفير غير المتماثل؟</strong></p>
-              <p>لأن العمليات الرياضية في التشفير غير المتماثل <strong>مكلفة حسابياً وبطيئة جداً</strong>، ولو استخدمناها لتشفير كل صورة ومنشور ومقطع فيديو لتجمد المتصفح وأُرهق الخادم! أما التشفير المتماثل فأسرع بمئات المرات ومثالي لنقل البيانات الضخمة.</p>
+              <p>الآن تظهر <strong>صفحة Facebook</strong> وتُشفر كل البيانات باستخدام <strong>التشفير المتماثل</strong> بمفتاح الجلسة الواحد.</p>
+              <p><strong>لماذا؟</strong> لأن التشفير غير المتماثل <strong>بطيء ومكلف حسابياً</strong>، ولو استُخدم للصور والفيديوهات لتجمد المتصفح؛ أما المتماثل فأسرع بمئات المرات!</p>
             `,
-            tip: 'القاعدة الذهبية: غير المتماثل للمصادقة وبداية الاتفاق (ببطء وأمان)، والمتماثل لنقل الصفحة والصور (بسرعة وأمان)!',
-            caption: 'صفحة Facebook ظهرت! البيانات تتدفق بسرعة عبر التشفير المتماثل بمفتاح الجلسة'
+            tip: 'القاعدة الذهبية: غير المتماثل للمصادقة والاتفاق، والمتماثل لنقل الصفحة والصور بسرعة وأمان!',
+            caption: 'صفحة Facebook ظهرت! تدفق سريع عبر التشفير المتماثل'
           }
         ]
       };
@@ -1077,7 +1202,7 @@
         document.documentElement.setAttribute('data-theme', theme);
         state.theme = theme;
         themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-        themeLabel.textContent = theme === 'dark' ? 'وضع نهاري' : 'وضع ليلي';
+        themeLabel.textContent = theme === 'dark' ? 'نهاري' : 'ليلي';
         saveState();
       }
 
@@ -1096,6 +1221,7 @@
         });
 
         navLessonsBtn.style.display = viewName === 'welcome' ? 'none' : 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'instant' });
 
         if (viewName === 'lessons') renderLessonsList();
         if (viewName === 'lesson') renderLessonView();
@@ -1190,11 +1316,15 @@
         const prog = getLessonProgress();
         stepperNav.innerHTML = '';
 
+        let activePill = null;
         steps.forEach((step, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'step-pill';
-          if (idx === currentIdx) btn.classList.add('active');
+          if (idx === currentIdx) {
+            btn.classList.add('active');
+            activePill = btn;
+          }
           if (prog.completedSteps.includes(idx)) btn.classList.add('completed');
 
           btn.innerHTML = `
@@ -1204,6 +1334,12 @@
           btn.addEventListener('click', () => { stopAutoplay(); goToStep(idx); });
           stepperNav.appendChild(btn);
         });
+
+        // Keep active step pill centered horizontally on mobile without scrolling the page vertically
+        if (activePill && isMobileLayout()) {
+          const targetLeft = activePill.offsetLeft - (stepperNav.clientWidth / 2) + (activePill.clientWidth / 2);
+          stepperNav.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
       }
 
       function renderNarrative(step, total) {
@@ -1214,7 +1350,7 @@
 
         stageSceneLabel.textContent = step.sceneLabel;
         stageProtocolTag.textContent = step.protocolTag;
-        lessonProgressBadge.textContent = `المشهد ${step.id + 1} من ${total}`;
+        lessonProgressBadge.textContent = `${step.id + 1} / ${total}`;
 
         stepInteractiveSlot.innerHTML = '';
         if (step.hasInteractiveHttpToggle) {
@@ -1223,8 +1359,8 @@
           box.innerHTML = `
             <strong>جرّب بنفسك الفرق على الشبكة:</strong>
             <div class="mini-toggle-group">
-              <button type="button" class="mini-btn ${step1Mode === 'http' ? 'active-danger' : ''}" id="btnDemoHttp">⚠️ إرسال عبر HTTP مكشوف</button>
-              <button type="button" class="mini-btn ${step1Mode === 'tls' ? 'active-success' : ''}" id="btnDemoTls">🔒 تفعيل طبقة TLS</button>
+              <button type="button" class="mini-btn ${step1Mode === 'http' ? 'active-danger' : ''}" id="btnDemoHttp">⚠️ HTTP مكشوف</button>
+              <button type="button" class="mini-btn ${step1Mode === 'tls' ? 'active-success' : ''}" id="btnDemoTls">🔒 تفعيل TLS</button>
             </div>
           `;
           stepInteractiveSlot.appendChild(box);
@@ -1249,12 +1385,11 @@
       }
 
       /* =========================================================
-         8. RESPONSIVE SVG ENGINE (DESKTOP HORIZONTAL / MOBILE VERTICAL)
+         8. RESPONSIVE SVG ENGINE (800x500 DESKTOP / 420x562 COMPACT MOBILE)
       ========================================================= */
       function buildShellDesktop(urlText, urlColor) {
         tlsSvg.setAttribute('viewBox', '0 0 800 500');
 
-        // Browser on Right (x=530..770, y=55..395)
         nodeBrowser.setAttribute('transform', 'translate(530, 55)');
         nodeBrowser.innerHTML = `
           <rect x="0" y="0" width="240" height="340" rx="16" fill="url(#browserGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
@@ -1269,7 +1404,6 @@
           <g id="browser-viewport" transform="translate(14, 84)"></g>
         `;
 
-        // Server on Left (x=30..270, y=55..395)
         nodeServer.setAttribute('transform', 'translate(30, 55)');
         nodeServer.innerHTML = `
           <rect x="0" y="0" width="240" height="340" rx="16" fill="url(#serverGrad)" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
@@ -1291,37 +1425,37 @@
       }
 
       function buildShellMobile(urlText, urlColor) {
-        tlsSvg.setAttribute('viewBox', '0 0 420 740');
+        tlsSvg.setAttribute('viewBox', '0 0 420 562');
 
-        // Browser on Top (x=18..402, y=16..270)
-        nodeBrowser.setAttribute('transform', 'translate(18, 16)');
+        // Compact Top Browser (y=10..206)
+        nodeBrowser.setAttribute('transform', 'translate(16, 10)');
         nodeBrowser.innerHTML = `
-          <rect x="0" y="0" width="384" height="254" rx="16" fill="url(#browserGrad)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
-          <rect x="0" y="0" width="384" height="38" rx="16" fill="#0f172a"/>
-          <rect x="0" y="20" width="384" height="18" fill="#0f172a"/>
-          <circle cx="358" cy="19" r="5" fill="#f43f5e"/>
-          <circle cx="340" cy="19" r="5" fill="#f59e0b"/>
-          <circle cx="322" cy="19" r="5" fill="#22c55e"/>
-          <text x="168" y="24" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="16" font-weight="800">المتصفح (جهازك)</text>
-          <rect x="16" y="46" width="352" height="32" rx="8" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
-          <text x="192" y="67" text-anchor="middle" fill="${urlColor}" font-family="IBM Plex Mono, monospace" font-size="13.5">${urlText}</text>
-          <g id="browser-viewport" transform="translate(16, 86)"></g>
+          <rect x="0" y="0" width="388" height="196" rx="14" fill="url(#browserGrad)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
+          <rect x="0" y="0" width="388" height="34" rx="14" fill="#0f172a"/>
+          <rect x="0" y="18" width="388" height="16" fill="#0f172a"/>
+          <circle cx="362" cy="17" r="4.5" fill="#f43f5e"/>
+          <circle cx="344" cy="17" r="4.5" fill="#f59e0b"/>
+          <circle cx="326" cy="17" r="4.5" fill="#22c55e"/>
+          <text x="165" y="22" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15" font-weight="800">المتصفح (جهازك)</text>
+          <rect x="14" y="40" width="360" height="28" rx="7" fill="#0b1120" stroke="#334155" stroke-width="1.2"/>
+          <text x="194" y="59" text-anchor="middle" fill="${urlColor}" font-family="IBM Plex Mono, monospace" font-size="13">${urlText}</text>
+          <g id="browser-viewport" transform="translate(14, 74)"></g>
         `;
 
-        // Server on Bottom (x=18..402, y=422..662)
-        nodeServer.setAttribute('transform', 'translate(18, 422)');
+        // Compact Bottom Server (y=318..502)
+        nodeServer.setAttribute('transform', 'translate(16, 318)');
         nodeServer.innerHTML = `
-          <rect x="0" y="0" width="384" height="240" rx="16" fill="url(#serverGrad)" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="2"/>
-          <rect x="0" y="0" width="384" height="38" rx="16" fill="#0f172a"/>
-          <rect x="0" y="20" width="384" height="18" fill="#0f172a"/>
-          <rect x="338" y="8" width="26" height="22" rx="5" fill="#1877f2"/>
-          <text x="351" y="24" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700">f</text>
-          <text x="172" y="24" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="16" font-weight="800">خادم Facebook</text>
-          <rect x="16" y="46" width="352" height="28" rx="6" fill="#0b1120" stroke="#334155"/>
-          <circle cx="34" cy="60" r="4.5" fill="#22c55e"/>
-          <circle cx="52" cy="60" r="4.5" fill="#38bdf8"/>
-          <rect x="70" y="56" width="160" height="8" rx="3" fill="#1e293b"/>
-          <g id="server-viewport" transform="translate(16, 82)"></g>
+          <rect x="0" y="0" width="388" height="184" rx="14" fill="url(#serverGrad)" stroke="#60a5fa" stroke-opacity="0.5" stroke-width="2"/>
+          <rect x="0" y="0" width="388" height="34" rx="14" fill="#0f172a"/>
+          <rect x="0" y="18" width="388" height="16" fill="#0f172a"/>
+          <rect x="342" y="7" width="26" height="20" rx="5" fill="#1877f2"/>
+          <text x="355" y="22" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">f</text>
+          <text x="172" y="22" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15" font-weight="800">خادم Facebook</text>
+          <rect x="14" y="40" width="360" height="22" rx="6" fill="#0b1120" stroke="#334155"/>
+          <circle cx="30" cy="51" r="4" fill="#22c55e"/>
+          <circle cx="46" cy="51" r="4" fill="#38bdf8"/>
+          <rect x="64" y="48" width="150" height="6" rx="3" fill="#1e293b"/>
+          <g id="server-viewport" transform="translate(14, 68)"></g>
         `;
       }
 
@@ -1333,20 +1467,11 @@
             <text x="0" y="5" text-anchor="middle" direction="rtl" fill="var(--svg-caption-text)" font-family="Cairo, sans-serif" font-size="14" font-weight="700">${text}</text>
           `;
         } else {
-          const parts = text.split(' — ');
-          layerCaption.setAttribute('transform', 'translate(210, 700)');
-          if (parts.length > 1) {
-            layerCaption.innerHTML = `
-              <rect x="-192" y="-29" width="384" height="58" rx="12" fill="var(--svg-caption-bg)" fill-opacity="0.94" stroke="var(--svg-caption-stroke)"/>
-              <text x="0" y="-5" text-anchor="middle" direction="rtl" fill="var(--svg-caption-text)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">${parts[0]}</text>
-              <text x="0" y="17" text-anchor="middle" direction="rtl" fill="var(--svg-label-accent)" font-family="Cairo, sans-serif" font-size="13" font-weight="700">${parts.slice(1).join(' — ')}</text>
-            `;
-          } else {
-            layerCaption.innerHTML = `
-              <rect x="-192" y="-24" width="384" height="48" rx="12" fill="var(--svg-caption-bg)" fill-opacity="0.94" stroke="var(--svg-caption-stroke)"/>
-              <text x="0" y="5" text-anchor="middle" direction="rtl" fill="var(--svg-caption-text)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">${text}</text>
-            `;
-          }
+          layerCaption.setAttribute('transform', 'translate(210, 532)');
+          layerCaption.innerHTML = `
+            <rect x="-194" y="-22" width="388" height="44" rx="10" fill="var(--svg-caption-bg)" fill-opacity="0.95" stroke="var(--svg-caption-stroke)"/>
+            <text x="0" y="5" text-anchor="middle" direction="rtl" fill="var(--svg-caption-text)" font-family="Cairo, sans-serif" font-size="12.5" font-weight="700">${text}</text>
+          `;
         }
       }
 
@@ -1403,32 +1528,32 @@
             `;
           } else {
             layerTunnel.innerHTML = `
-              <line x1="210" y1="270" x2="210" y2="422" stroke="var(--svg-wire-idle)" stroke-width="3.5" stroke-dasharray="8 8"/>
-              <text x="305" y="350" text-anchor="middle" direction="rtl" fill="var(--svg-label-muted)" font-family="Cairo, sans-serif" font-size="14" font-weight="700">شبكة الإنترنت</text>
+              <line x1="210" y1="206" x2="210" y2="318" stroke="var(--svg-wire-idle)" stroke-width="3.5" stroke-dasharray="8 8"/>
+              <text x="315" y="266" text-anchor="middle" direction="rtl" fill="var(--svg-label-muted)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">شبكة الإنترنت</text>
             `;
             browserVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#1e293b"/>
-              <text x="176" y="32" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="15" font-weight="800">المستخدم يطلب فتح الموقع</text>
-              <rect x="46" y="48" width="260" height="38" rx="8" fill="#16223b" stroke="#38bdf8" stroke-width="1.5"/>
-              <text x="176" y="72" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="15">facebook.com</text>
-              <text x="176" y="122" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="700">هل الاتصال سري وآمن؟</text>
+              <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#1e293b"/>
+              <text x="180" y="24" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="14" font-weight="800">المستخدم يطلب فتح الموقع</text>
+              <rect x="50" y="34" width="260" height="32" rx="8" fill="#16223b" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="180" y="55" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="14">facebook.com</text>
+              <text x="180" y="96" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">هل الاتصال سري وآمن؟</text>
             `;
             serverVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#1e293b"/>
-              <rect x="36" y="24" width="280" height="92" rx="10" fill="#16223b" stroke="#334155"/>
-              <text x="176" y="62" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="15" font-weight="800">ملفات صفحة Facebook</text>
-              <text x="176" y="92" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13.5">بانتظار وصول الطلب...</text>
+              <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#1e293b"/>
+              <rect x="30" y="14" width="300" height="78" rx="9" fill="#16223b" stroke="#334155"/>
+              <text x="180" y="46" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">ملفات صفحة Facebook</text>
+              <text x="180" y="72" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">بانتظار وصول الطلب...</text>
             `;
           }
 
           const pkt = createSvgEl('g');
           pkt.innerHTML = `
-            <rect x="-64" y="-19" width="128" height="38" rx="10" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
-            <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">أريد Facebook!</text>
+            <rect x="-64" y="-18" width="128" height="36" rx="10" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+            <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">أريد Facebook!</text>
           `;
           layerActors.appendChild(pkt);
           if (mobile) {
-            animateTranslate(pkt, 210, 295, 210, 395, 1200, 120);
+            animateTranslate(pkt, 210, 228, 210, 296, 1150, 100);
           } else {
             animateTranslate(pkt, 490, 225, 330, 225, 1200, 120);
           }
@@ -1472,36 +1597,36 @@
               animateTranslate(pkt, 485, 195, 335, 195, 1300, 140);
             } else {
               layerTunnel.innerHTML = `
-                <line x1="115" y1="270" x2="115" y2="422" stroke="#f43f5e" stroke-width="4" class="wire-flow"/>
-                <path d="M115 346 L210 346" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5 5"/>
+                <line x1="115" y1="206" x2="115" y2="318" stroke="#f43f5e" stroke-width="4" class="wire-flow"/>
+                <path d="M115 262 L210 262" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="5 5"/>
               `;
               browserVp.innerHTML = `
-                <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#f43f5e" stroke-opacity="0.55"/>
-                <text x="176" y="30" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="15" font-weight="800">⚠️ إرسال نص واضح (HTTP)</text>
-                <rect x="36" y="46" width="280" height="62" rx="8" fill="#1e1b2e" stroke="#f43f5e"/>
-                <text x="176" y="72" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Mono, monospace" font-size="13.5">user=ahmed</text>
-                <text x="176" y="95" text-anchor="middle" fill="#fb7185" font-family="IBM Plex Mono, monospace" font-size="13.5">pass=123456</text>
-                <text x="176" y="136" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">مكشوف تماماً على الشبكة!</text>
+                <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#f43f5e" stroke-opacity="0.55"/>
+                <text x="180" y="22" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="14" font-weight="800">⚠️ إرسال نص واضح (HTTP)</text>
+                <rect x="40" y="31" width="280" height="52" rx="8" fill="#1e1b2e" stroke="#f43f5e"/>
+                <text x="180" y="52" text-anchor="middle" fill="#fda4af" font-family="IBM Plex Mono, monospace" font-size="13">user=ahmed</text>
+                <text x="180" y="73" text-anchor="middle" fill="#fb7185" font-family="IBM Plex Mono, monospace" font-size="13">pass=123456</text>
+                <text x="180" y="103" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="12.5">مكشوف تماماً على الشبكة!</text>
               `;
               serverVp.innerHTML = `
-                <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#334155"/>
-                <text x="176" y="62" text-anchor="middle" direction="rtl" fill="#fda4af" font-family="Cairo, sans-serif" font-size="15" font-weight="700">البيانات وصلت الخادم</text>
-                <text x="176" y="92" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="15" font-weight="800">لكن المتنصت قرأها!</text>
+                <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#334155"/>
+                <text x="180" y="44" text-anchor="middle" direction="rtl" fill="#fda4af" font-family="Cairo, sans-serif" font-size="14" font-weight="700">البيانات وصلت الخادم</text>
+                <text x="180" y="74" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">لكن المتنصت قرأها!</text>
               `;
               layerActors.innerHTML = `
-                <g transform="translate(302, 346)">
-                  <rect x="-94" y="-44" width="188" height="88" rx="14" fill="#2a121b" stroke="#f43f5e" stroke-width="2"/>
-                  <text x="0" y="-12" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="14" font-weight="800">🕵️‍♂️ المتنصت</text>
-                  <text x="0" y="16" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12.5">pass=123456 😱</text>
+                <g transform="translate(304, 262)">
+                  <rect x="-94" y="-38" width="188" height="76" rx="12" fill="#2a121b" stroke="#f43f5e" stroke-width="2"/>
+                  <text x="0" y="-10" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🕵️‍♂️ المتنصت</text>
+                  <text x="0" y="16" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12">pass=123456 😱</text>
                 </g>
               `;
               const pkt = createSvgEl('g');
               pkt.innerHTML = `
-                <rect x="-64" y="-18" width="128" height="36" rx="8" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
-                <text x="0" y="5" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12.5">pass=123456</text>
+                <rect x="-60" y="-16" width="120" height="32" rx="8" fill="#881337" stroke="#fb7185" stroke-width="1.5"/>
+                <text x="0" y="5" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12">pass=123456</text>
               `;
               layerActors.appendChild(pkt);
-              animateTranslate(pkt, 115, 295, 115, 395, 1300, 140);
+              animateTranslate(pkt, 115, 228, 115, 296, 1200, 120);
             }
           } else {
             if (!mobile) {
@@ -1539,37 +1664,37 @@
               animateTranslate(pkt, 485, 215, 335, 215, 1300, 140);
             } else {
               layerTunnel.innerHTML = `
-                <rect x="85" y="272" width="60" height="148" rx="28" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
-                <line x1="115" y1="278" x2="115" y2="414" stroke="#22c55e" stroke-width="3.5" class="wire-flow"/>
-                <path d="M145 346 L210 346" stroke="var(--svg-wire-idle)" stroke-width="2" stroke-dasharray="4 4"/>
+                <rect x="85" y="208" width="60" height="108" rx="24" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
+                <line x1="115" y1="212" x2="115" y2="314" stroke="#22c55e" stroke-width="3.5" class="wire-flow"/>
+                <path d="M145 262 L210 262" stroke="var(--svg-wire-idle)" stroke-width="2" stroke-dasharray="4 4"/>
               `;
               browserVp.innerHTML = `
-                <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.6"/>
-                <text x="176" y="30" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="15" font-weight="800">🛡️ طبقة TLS مفعّلة</text>
-                <rect x="36" y="46" width="280" height="58" rx="8" fill="#052e16" stroke="#22c55e"/>
-                <text x="176" y="70" text-anchor="middle" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="13.5">pass=123456</text>
-                <text x="176" y="92" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="700">⬇ يتشفر قبل الإرسال ⬇</text>
-                <text x="176" y="134" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="14">9f#aK!x9Q@2z</text>
+                <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.6"/>
+                <text x="180" y="22" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800">🛡️ طبقة TLS مفعّلة</text>
+                <rect x="40" y="31" width="280" height="48" rx="8" fill="#052e16" stroke="#22c55e"/>
+                <text x="180" y="51" text-anchor="middle" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="13">pass=123456</text>
+                <text x="180" y="71" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12" font-weight="700">⬇ يتشفر قبل الإرسال ⬇</text>
+                <text x="180" y="102" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="13.5">9f#aK!x9Q@2z</text>
               `;
               serverVp.innerHTML = `
-                <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
-                <text x="176" y="60" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="15.5" font-weight="800">✔ وصلت مشفرة بأمان</text>
-                <text x="176" y="92" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13.5">سرية • مصادقة • سلامة</text>
+                <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
+                <text x="180" y="44" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="15" font-weight="800">✔ وصلت مشفرة بأمان</text>
+                <text x="180" y="74" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">سرية • مصادقة • سلامة</text>
               `;
               layerActors.innerHTML = `
-                <g transform="translate(302, 346)">
-                  <rect x="-94" y="-44" width="188" height="88" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-                  <text x="0" y="-12" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="800">🕵️‍♂️ المتنصت فشل!</text>
-                  <text x="0" y="16" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="12.5">9f#aK!x9Q 😵</text>
+                <g transform="translate(304, 262)">
+                  <rect x="-94" y="-38" width="188" height="76" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                  <text x="0" y="-10" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🕵️‍♂️ المتنصت فشل!</text>
+                  <text x="0" y="16" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="12">9f#aK!x9Q 😵</text>
                 </g>
               `;
               const pkt = createSvgEl('g');
               pkt.innerHTML = `
-                <rect x="-58" y="-16" width="116" height="32" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
-                <text x="0" y="5" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12.5">🔒 9f#aK!x9</text>
+                <rect x="-56" y="-15" width="112" height="30" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                <text x="0" y="4" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12">🔒 9f#aK!x9</text>
               `;
               layerActors.appendChild(pkt);
-              animateTranslate(pkt, 115, 295, 115, 395, 1300, 140);
+              animateTranslate(pkt, 115, 228, 115, 296, 1200, 120);
             }
           }
 
@@ -1615,40 +1740,40 @@
             });
           } else {
             layerTunnel.innerHTML = `
-              <line x1="150" y1="270" x2="150" y2="422" stroke="#a78bfa" stroke-width="3" class="wire-flow"/>
-              <line x1="270" y1="270" x2="270" y2="422" stroke="#fbbf24" stroke-width="3" class="wire-flow"/>
-              <text x="210" y="348" text-anchor="middle" direction="rtl" fill="var(--svg-label-purple)" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">غير متماثل</text>
+              <line x1="140" y1="206" x2="140" y2="318" stroke="#a78bfa" stroke-width="3" class="wire-flow"/>
+              <line x1="280" y1="206" x2="280" y2="318" stroke="#fbbf24" stroke-width="3" class="wire-flow"/>
+              <text x="210" y="266" text-anchor="middle" direction="rtl" fill="var(--svg-label-purple)" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">غير متماثل</text>
             `;
             browserVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#818cf8" stroke-opacity="0.55"/>
-              <text x="176" y="32" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="15" font-weight="800">استلام المفتاح العام 🔑</text>
-              <rect x="26" y="48" width="300" height="80" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
-              <text x="176" y="80" text-anchor="middle" direction="rtl" fill="#e0e7ff" font-family="Cairo, sans-serif" font-size="14" font-weight="700">قفل السر بالمفتاح العام</text>
-              <text x="176" y="108" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="13">لا يفكه إلا المفتاح الخاص 🔐</text>
+              <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#818cf8" stroke-opacity="0.55"/>
+              <text x="180" y="24" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">استلام المفتاح العام 🔑</text>
+              <rect x="26" y="36" width="308" height="64" rx="8" fill="#1e1b4b" stroke="#818cf8"/>
+              <text x="180" y="62" text-anchor="middle" direction="rtl" fill="#e0e7ff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">قفل السر بالمفتاح العام</text>
+              <text x="180" y="88" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="12.5">لا يفكه إلا المفتاح الخاص 🔐</text>
             `;
             serverVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.55"/>
-              <rect x="14" y="16" width="156" height="110" rx="8" fill="#291d09" stroke="#f59e0b" stroke-width="1.5"/>
-              <text x="92" y="54" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🔐 المفتاح الخاص</text>
-              <text x="92" y="84" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="12">سري داخل الخادم</text>
-              <rect x="182" y="16" width="156" height="110" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
-              <text x="260" y="54" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🔑 المفتاح العام</text>
-              <text x="260" y="84" text-anchor="middle" direction="rtl" fill="#c7d2fe" font-family="Cairo, sans-serif" font-size="12">متاح للجميع للقفل</text>
+              <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.55"/>
+              <rect x="10" y="10" width="164" height="86" rx="8" fill="#291d09" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="92" y="44" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13" font-weight="800">🔐 المفتاح الخاص</text>
+              <text x="92" y="72" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="11.5">سري داخل الخادم</text>
+              <rect x="186" y="10" width="164" height="86" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5"/>
+              <text x="268" y="44" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="13" font-weight="800">🔑 المفتاح العام</text>
+              <text x="268" y="72" text-anchor="middle" direction="rtl" fill="#c7d2fe" font-family="Cairo, sans-serif" font-size="11.5">متاح للجميع للقفل</text>
             `;
             const pubPkt = createSvgEl('g');
             pubPkt.innerHTML = `
-              <rect x="-56" y="-17" width="112" height="34" rx="10" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
-              <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">🔑 مفتاح عام</text>
+              <rect x="-54" y="-15" width="108" height="30" rx="9" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+              <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12" font-weight="800">🔑 مفتاح عام</text>
             `;
             layerActors.appendChild(pubPkt);
-            animateTranslate(pubPkt, 270, 395, 270, 298, 1100, 140, () => {
+            animateTranslate(pubPkt, 280, 296, 280, 226, 1050, 120, () => {
               const lockedPkt = createSvgEl('g');
               lockedPkt.innerHTML = `
-                <rect x="-58" y="-17" width="116" height="34" rx="10" fill="#4c1d95" stroke="#fbbf24" stroke-width="1.5"/>
-                <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">📦 مقفول بـ 🔑</text>
+                <rect x="-54" y="-15" width="108" height="30" rx="9" fill="#4c1d95" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12" font-weight="800">📦 مقفول بـ 🔑</text>
               `;
               layerActors.appendChild(lockedPkt);
-              animateTranslate(lockedPkt, 150, 298, 150, 395, 1100, 120);
+              animateTranslate(lockedPkt, 140, 226, 140, 296, 1050, 100);
             });
           }
 
@@ -1701,55 +1826,55 @@
             });
           } else {
             layerTunnel.innerHTML = `
-              <line x1="140" y1="270" x2="140" y2="422" stroke="#38bdf8" stroke-width="3" class="wire-flow"/>
-              <line x1="280" y1="270" x2="280" y2="422" stroke="#22c55e" stroke-width="3" class="wire-flow"/>
+              <line x1="140" y1="206" x2="140" y2="318" stroke="#38bdf8" stroke-width="3" class="wire-flow"/>
+              <line x1="280" y1="206" x2="280" y2="318" stroke="#22c55e" stroke-width="3" class="wire-flow"/>
             `;
             browserVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
-              <text x="176" y="26" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🔍 فحص الشهادة الرقمية</text>
+              <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
+              <text x="180" y="18" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13" font-weight="800">🔍 فحص الشهادة الرقمية</text>
               <g id="certCheck1" opacity="0.22">
-                <rect x="14" y="36" width="324" height="28" rx="7" fill="#052e16" stroke="#22c55e"/>
-                <text x="176" y="55" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13" font-weight="700">✔ النطاق: *.facebook.com</text>
+                <rect x="14" y="25" width="332" height="22" rx="6" fill="#052e16" stroke="#22c55e"/>
+                <text x="180" y="40" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="12" font-weight="700">✔ النطاق: *.facebook.com</text>
               </g>
               <g id="certCheck2" opacity="0.22">
-                <rect x="14" y="69" width="324" height="28" rx="7" fill="#052e16" stroke="#22c55e"/>
-                <text x="176" y="88" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13" font-weight="700">✔ التاريخ ساري المفعول</text>
+                <rect x="14" y="50" width="332" height="22" rx="6" fill="#052e16" stroke="#22c55e"/>
+                <text x="180" y="65" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="12" font-weight="700">✔ التاريخ ساري المفعول</text>
               </g>
               <g id="certCheck3" opacity="0.22">
-                <rect x="14" y="102" width="324" height="28" rx="7" fill="#052e16" stroke="#22c55e"/>
-                <text x="176" y="121" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13" font-weight="700">✔ توقيع الجهة الموثوقة (CA)</text>
+                <rect x="14" y="75" width="332" height="22" rx="6" fill="#052e16" stroke="#22c55e"/>
+                <text x="180" y="90" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="12" font-weight="700">✔ توقيع الجهة الموثوقة (CA)</text>
               </g>
-              <text id="certVerifiedText" x="176" y="147" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="900" opacity="0">تم إثبات الهوية بنجاح! 🎉</text>
+              <text id="certVerifiedText" x="180" y="110" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12" font-weight="900" opacity="0">تم إثبات الهوية بنجاح! 🎉</text>
             `;
             serverVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#38bdf8" stroke-opacity="0.55"/>
-              <rect x="20" y="14" width="312" height="114" rx="8" fill="#0f2537" stroke="#38bdf8" stroke-width="1.5"/>
-              <text x="176" y="42" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="15" font-weight="800">📜 الشهادة الرقمية</text>
-              <text x="176" y="70" text-anchor="middle" fill="#e2e8f0" font-family="IBM Plex Mono, monospace" font-size="13">CN: *.facebook.com</text>
-              <text x="176" y="94" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="12">Issuer: DigiCert CA</text>
-              <text x="176" y="116" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="700">توقيع CA + المفتاح العام</text>
+              <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#38bdf8" stroke-opacity="0.55"/>
+              <rect x="16" y="8" width="328" height="90" rx="8" fill="#0f2537" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="180" y="30" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14" font-weight="800">📜 الشهادة الرقمية</text>
+              <text x="180" y="52" text-anchor="middle" fill="#e2e8f0" font-family="IBM Plex Mono, monospace" font-size="12.5">CN: *.facebook.com</text>
+              <text x="180" y="71" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Issuer: DigiCert CA</text>
+              <text x="180" y="89" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12" font-weight="700">توقيع CA + المفتاح العام</text>
             `;
             const askPkt = createSvgEl('g');
             askPkt.innerHTML = `
-              <rect x="-58" y="-15" width="116" height="30" rx="8" fill="#0284c7" stroke="#7dd3fc"/>
-              <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">أثبت هويتك!</text>
+              <rect x="-56" y="-14" width="112" height="28" rx="8" fill="#0284c7" stroke="#7dd3fc"/>
+              <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12" font-weight="800">أثبت هويتك!</text>
             `;
             layerActors.appendChild(askPkt);
-            animateTranslate(askPkt, 140, 296, 140, 394, 800, 100, () => {
+            animateTranslate(askPkt, 140, 226, 140, 296, 800, 100, () => {
               const certPkt = createSvgEl('g');
               certPkt.innerHTML = `
-                <rect x="-64" y="-16" width="128" height="32" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
-                <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">📜 شهادة الموقع</text>
+                <rect x="-60" y="-15" width="120" height="30" rx="8" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12" font-weight="800">📜 شهادة الموقع</text>
               `;
               layerActors.appendChild(certPkt);
-              animateTranslate(certPkt, 280, 394, 280, 296, 850, 80);
+              animateTranslate(certPkt, 280, 296, 280, 226, 850, 80);
             });
           }
 
-          schedule(() => document.getElementById('certCheck1')?.setAttribute('opacity', '1'), 1800);
-          schedule(() => document.getElementById('certCheck2')?.setAttribute('opacity', '1'), 2300);
-          schedule(() => document.getElementById('certCheck3')?.setAttribute('opacity', '1'), 2800);
-          schedule(() => document.getElementById('certVerifiedText')?.setAttribute('opacity', '1'), 3250);
+          schedule(() => document.getElementById('certCheck1')?.setAttribute('opacity', '1'), 1750);
+          schedule(() => document.getElementById('certCheck2')?.setAttribute('opacity', '1'), 2200);
+          schedule(() => document.getElementById('certCheck3')?.setAttribute('opacity', '1'), 2650);
+          schedule(() => document.getElementById('certVerifiedText')?.setAttribute('opacity', '1'), 3050);
 
         /* ------------------ SCENE 4 ------------------ */
         } else if (idx === 4) {
@@ -1783,32 +1908,32 @@
             animateTranslate(keyPkt, 470, 220, 330, 220, 1250, 160);
           } else {
             layerTunnel.innerHTML = `
-              <rect x="175" y="272" width="70" height="148" rx="28" fill="var(--svg-tunnel-blue)" stroke="#38bdf8" stroke-width="2"/>
-              <line x1="210" y1="278" x2="210" y2="414" stroke="#fbbf24" stroke-width="3.5" class="wire-flow"/>
-              <text x="322" y="348" text-anchor="middle" direction="rtl" fill="var(--svg-label-warning)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🤝 إتمام المصافحة</text>
+              <rect x="175" y="208" width="70" height="108" rx="24" fill="var(--svg-tunnel-blue)" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="210" y1="212" x2="210" y2="314" stroke="#fbbf24" stroke-width="3.5" class="wire-flow"/>
+              <text x="326" y="266" text-anchor="middle" direction="rtl" fill="var(--svg-label-warning)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🤝 إتمام المصافحة</text>
             `;
             browserVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="154" rx="10" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.55"/>
-              <text x="176" y="30" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="15" font-weight="800">توليد مفتاح الجلسة</text>
-              <rect x="36" y="46" width="280" height="68" rx="10" fill="#291d09" stroke="#fbbf24" stroke-width="2"/>
-              <text x="176" y="74" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">🗝️ مفتاح الجلسة المشترك</text>
-              <text x="176" y="100" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Mono, monospace" font-size="13.5">AES-256: K9#mP4!</text>
-              <text id="hsReadyBrowser" x="176" y="140" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800" opacity="0">✔ تم قفل الجلسة بأمان</text>
+              <rect x="0" y="0" width="360" height="114" rx="9" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.55"/>
+              <text x="180" y="22" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="14" font-weight="800">توليد مفتاح الجلسة</text>
+              <rect x="30" y="30" width="300" height="56" rx="9" fill="#291d09" stroke="#fbbf24" stroke-width="2"/>
+              <text x="180" y="53" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🗝️ مفتاح الجلسة المشترك</text>
+              <text x="180" y="75" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Mono, monospace" font-size="13">AES-256: K9#mP4!</text>
+              <text id="hsReadyBrowser" x="180" y="105" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="800" opacity="0">✔ تم قفل الجلسة بأمان</text>
             `;
             serverVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.55"/>
-              <rect x="36" y="16" width="280" height="74" rx="10" fill="#291d09" stroke="#fbbf24" stroke-width="2" id="serverKeyBox" opacity="0.25"/>
-              <text x="176" y="46" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">🗝️ نفس مفتاح الجلسة</text>
-              <text x="176" y="74" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Mono, monospace" font-size="13.5" id="serverKeyCode" opacity="0">AES-256: K9#mP4!</text>
-              <text x="176" y="122" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800" id="hsReadyServer" opacity="0">✔ مستعد لإرسال Facebook</text>
+              <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#fbbf24" stroke-opacity="0.55"/>
+              <rect x="30" y="10" width="300" height="60" rx="9" fill="#291d09" stroke="#fbbf24" stroke-width="2" id="serverKeyBox" opacity="0.25"/>
+              <text x="180" y="34" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🗝️ نفس مفتاح الجلسة</text>
+              <text x="180" y="57" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Mono, monospace" font-size="13" id="serverKeyCode" opacity="0">AES-256: K9#mP4!</text>
+              <text x="180" y="93" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800" id="hsReadyServer" opacity="0">✔ مستعد لإرسال Facebook</text>
             `;
             const keyPkt = createSvgEl('g');
             keyPkt.innerHTML = `
-              <rect x="-70" y="-17" width="140" height="34" rx="9" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
-              <text x="0" y="5" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">🔐 تبادل سر الجلسة</text>
+              <rect x="-66" y="-15" width="132" height="30" rx="9" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/>
+              <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="12" font-weight="800">🔐 تبادل سر الجلسة</text>
             `;
             layerActors.appendChild(keyPkt);
-            animateTranslate(keyPkt, 210, 296, 210, 396, 1200, 160);
+            animateTranslate(keyPkt, 210, 226, 210, 296, 1150, 140);
           }
 
           schedule(() => {
@@ -1816,7 +1941,7 @@
             document.getElementById('serverKeyCode')?.setAttribute('opacity', '1');
             document.getElementById('hsReadyBrowser')?.setAttribute('opacity', '1');
             document.getElementById('hsReadyServer')?.setAttribute('opacity', '1');
-          }, 1450);
+          }, 1400);
 
         /* ------------------ SCENE 5 ------------------ */
         } else if (idx === 5) {
@@ -1856,52 +1981,51 @@
             `;
           } else {
             layerTunnel.innerHTML = `
-              <rect x="172" y="272" width="76" height="148" rx="30" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
-              <line x1="210" y1="278" x2="210" y2="414" stroke="#4ade80" stroke-width="4" class="wire-flow-fast"/>
-              <text x="328" y="340" text-anchor="middle" direction="rtl" fill="var(--svg-label-success)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">⚡ تشفير متماثل</text>
-              <text x="328" y="362" text-anchor="middle" direction="rtl" fill="var(--svg-label-warning)" font-family="Cairo, sans-serif" font-size="12" font-weight="700">نفس المفتاح 🗝️ = سرعة!</text>
+              <rect x="172" y="208" width="76" height="108" rx="26" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
+              <line x1="210" y1="212" x2="210" y2="314" stroke="#4ade80" stroke-width="4" class="wire-flow-fast"/>
+              <text x="328" y="256" text-anchor="middle" direction="rtl" fill="var(--svg-label-success)" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">⚡ تشفير متماثل</text>
+              <text x="328" y="278" text-anchor="middle" direction="rtl" fill="var(--svg-label-warning)" font-family="Cairo, sans-serif" font-size="12" font-weight="700">نفس المفتاح 🗝️ = سرعة!</text>
             `;
             browserVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="154" rx="10" fill="#f0f2f5" stroke="#22c55e" stroke-width="2"/>
-              <rect x="0" y="0" width="352" height="36" rx="10" fill="#1877f2"/>
-              <rect x="0" y="18" width="352" height="18" fill="#1877f2"/>
-              <text x="334" y="24" text-anchor="end" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="700">facebook</text>
-              <circle cx="24" cy="18" r="11" fill="#ffffff" fill-opacity="0.25"/>
-              <text x="24" y="22" text-anchor="middle" font-size="12">🔒</text>
-              <rect x="14" y="46" width="324" height="96" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
-              <circle cx="312" cy="70" r="13" fill="#0284c7"/>
-              <text x="312" y="75" text-anchor="middle" font-size="12">🛟</text>
-              <text x="290" y="69" text-anchor="end" direction="rtl" fill="#0f172a" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">المنقذ • فاهم مش حافظ</text>
-              <text x="290" y="87" text-anchor="end" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="11">متصل الآن عبر HTTPS 🔒</text>
-              <text x="176" y="122" text-anchor="middle" direction="rtl" fill="#16a34a" font-family="Cairo, sans-serif" font-size="14" font-weight="800">ظهرت صفحة Facebook بأمان وسرعة ✔</text>
+              <rect x="0" y="0" width="360" height="114" rx="9" fill="#f0f2f5" stroke="#22c55e" stroke-width="2"/>
+              <rect x="0" y="0" width="360" height="30" rx="9" fill="#1877f2"/>
+              <rect x="0" y="16" width="360" height="14" fill="#1877f2"/>
+              <text x="342" y="21" text-anchor="end" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700">facebook</text>
+              <circle cx="22" cy="15" r="9" fill="#ffffff" fill-opacity="0.25"/>
+              <text x="22" y="19" text-anchor="middle" font-size="10">🔒</text>
+              <rect x="10" y="36" width="340" height="72" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+              <circle cx="322" cy="56" r="11" fill="#0284c7"/>
+              <text x="322" y="60" text-anchor="middle" font-size="10">🛟</text>
+              <text x="302" y="55" text-anchor="end" direction="rtl" fill="#0f172a" font-family="Cairo, sans-serif" font-size="13" font-weight="800">المنقذ • فاهم مش حافظ</text>
+              <text x="302" y="70" text-anchor="end" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="10">متصل الآن عبر HTTPS 🔒</text>
+              <text x="180" y="96" text-anchor="middle" direction="rtl" fill="#16a34a" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">ظهرت صفحة Facebook بأمان وسرعة ✔</text>
             `;
             serverVp.innerHTML = `
-              <rect x="0" y="0" width="352" height="142" rx="10" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
-              <text x="176" y="32" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">إرسال سريع بالمفتاح المشترك 🗝️</text>
-              <rect x="20" y="48" width="150" height="44" rx="8" fill="#065f46"/>
-              <text x="95" y="75" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">HTML + النصوص</text>
-              <rect x="182" y="48" width="150" height="44" rx="8" fill="#065f46"/>
-              <text x="257" y="75" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">الصور والفيديو</text>
-              <text x="176" y="122" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">أداء فائق وكلفة حسابية منخفضة</text>
+              <rect x="0" y="0" width="360" height="106" rx="9" fill="#0b1120" stroke="#22c55e" stroke-opacity="0.55"/>
+              <text x="180" y="24" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">إرسال سريع بالمفتاح المشترك 🗝️</text>
+              <rect x="16" y="36" width="158" height="36" rx="7" fill="#065f46"/>
+              <text x="95" y="59" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13" font-weight="700">HTML + النصوص</text>
+              <rect x="186" y="36" width="158" height="36" rx="7" fill="#065f46"/>
+              <text x="265" y="59" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13" font-weight="700">الصور والفيديو</text>
+              <text x="180" y="94" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="12">أداء فائق وكلفة حسابية منخفضة</text>
             `;
           }
 
-          // Continuous symmetric streaming loop
           function spawnStreamPacket() {
             const pkt = createSvgEl('g');
             pkt.innerHTML = `
-              <rect x="-50" y="-14" width="100" height="28" rx="8" fill="#15803d" stroke="#86efac"/>
+              <rect x="-48" y="-13" width="96" height="26" rx="7" fill="#15803d" stroke="#86efac"/>
               <text x="0" y="4" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="11.5" font-weight="800">🗝️ حزمة صفحة</text>
             `;
             layerActors.appendChild(pkt);
             if (mobile) {
-              animateTranslate(pkt, 210, 396, 210, 294, 850, 0, () => pkt.remove());
+              animateTranslate(pkt, 210, 296, 210, 226, 800, 0, () => pkt.remove());
             } else {
               animateTranslate(pkt, 315, 219, 485, 219, 850, 0, () => pkt.remove());
             }
           }
           spawnStreamPacket();
-          scheduleInterval(spawnStreamPacket, 1100);
+          scheduleInterval(spawnStreamPacket, 1050);
         }
       }
 
@@ -1978,15 +2102,15 @@
       }
 
       function startAutoplay() {
-        const steps = getActiveSteps();
         const prog = getLessonProgress();
+        const steps = getActiveSteps();
         if (prog.currentStep >= steps.length - 1) goToStep(0);
 
         isPlaying = true;
         playPauseBtn.classList.remove('primary');
         playPauseBtn.classList.add('playing');
         playPauseIcon.textContent = '⏸';
-        playPauseLabel.textContent = 'إيقاف مؤقت';
+        playPauseLabel.textContent = 'إيقاف';
         controlStatusText.textContent = 'عرض تلقائي متسلسل...';
         runAutoplayTick();
       }
@@ -2019,7 +2143,6 @@
         controlStatusText.textContent = 'تمت إعادة ضبط المشهد';
       });
 
-      // Re-render SVG layout smoothly if orientation/viewport crosses 768px
       const handleMediaChange = () => {
         if (state.currentView === 'lesson') {
           renderSvgScene(getLessonProgress().currentStep || 0);
@@ -2031,7 +2154,6 @@
         mobileQuery.addListener(handleMediaChange);
       }
 
-      // Keyboard navigation inside lesson view
       document.addEventListener('keydown', (e) => {
         if (state.currentView !== 'lesson') return;
         if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
