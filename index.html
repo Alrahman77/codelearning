@@ -93,21 +93,11 @@
       background-size: 34px 34px;
     }
 
-    /* Lock body & container to viewport in lesson mode (ZERO SCROLL) */
-    body.lesson-mode {
-      height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
+    body.lesson-mode { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
     .mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: embed; }
 
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      flex-shrink: 0;
+      position: sticky; top: 0; z-index: 50; flex-shrink: 0;
       backdrop-filter: blur(14px);
       background: var(--bg-elevated);
       background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
@@ -115,13 +105,8 @@
     }
 
     .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0.5rem 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+      max-width: 1180px; margin: 0 auto; padding: 0.5rem 1.15rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
 
     .brand { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; text-decoration: none; color: inherit; }
@@ -136,7 +121,6 @@
       background: var(--accent-glow); color: var(--accent); border: 1px solid var(--border-strong);
     }
     .brand-text span { font-size: 0.74rem; color: var(--text-secondary); display: block; }
-
     .header-actions { display: flex; align-items: center; gap: 0.45rem; }
 
     .btn-icon {
@@ -148,31 +132,12 @@
     }
     .btn-icon:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1rem 1.15rem 1.5rem;
-    }
-
-    body.lesson-mode .container {
-      flex: 1;
-      min-height: 0;
-      padding: 0.55rem 1rem;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 1rem 1.15rem 1.5rem; }
+    body.lesson-mode .container { flex: 1; min-height: 0; padding: 0.55rem 1rem; display: flex; flex-direction: column; overflow: hidden; }
 
     .view { display: none; animation: fadeUp 0.25s ease forwards; }
     .view.active { display: block; }
-    body.lesson-mode #view-lesson.active {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-    }
+    body.lesson-mode #view-lesson.active { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
@@ -214,7 +179,7 @@
     .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
     .section-head h2 { font-size: 1.5rem; font-weight: 900; }
     .section-head p { color: var(--text-secondary); font-size: 0.92rem; }
-    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.15rem; }
+    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; }
     .lesson-card {
       background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md);
       padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
@@ -238,50 +203,18 @@
       background: var(--accent); color: #fff; font-family: var(--font-sans); font-weight: 800; font-size: 0.94rem; cursor: pointer;
     }
 
-    /* =========================================================
-       LESSON WORKSPACE — TOP COMMAND BAR + 100dvh STAGE
-    ========================================================= */
-    .lesson-shell {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      gap: 0.45rem;
-      overflow: hidden;
-    }
+    /* Lesson Workspace */
+    .lesson-shell { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 0.45rem; overflow: hidden; }
 
-    /* TOP COMMAND BAR (Autoplay & Main Controls at Top Front!) */
     .command-bar {
-      flex-shrink: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 0.48rem 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 0.48rem 0.75rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+      position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
 
-    .command-title-side {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
-    }
-
-    .command-title-side h2 {
-      font-size: 1rem;
-      font-weight: 900;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 320px;
-    }
+    .command-title-side { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+    .command-title-side h2 { font-size: 1rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
 
     .stage-badge {
       display: inline-flex; align-items: center; gap: 0.35rem;
@@ -290,12 +223,7 @@
       font-weight: 700; color: var(--text-primary); font-size: 0.76rem; white-space: nowrap;
     }
 
-    .command-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
+    .command-controls { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 
     .ctrl-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
@@ -308,10 +236,7 @@
     .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .ctrl-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); border-color: transparent; color: #fff; box-shadow: 0 4px 14px var(--accent-glow); }
     .ctrl-btn.playing { background: linear-gradient(135deg, var(--warning), #ea580c); border-color: transparent; color: #fff; }
-    .ctrl-btn.explain-cta {
-      background: linear-gradient(135deg, #6366f1, var(--accent)); border-color: transparent; color: #fff;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
+    .ctrl-btn.explain-cta { background: linear-gradient(135deg, #6366f1, var(--accent)); border-color: transparent; color: #fff; box-shadow: 0 4px 14px var(--accent-glow); }
     .ctrl-btn.explain-pulse { animation: explainGlow 1.1s ease 2; }
     @keyframes explainGlow {
       0%, 100% { box-shadow: 0 4px 14px var(--accent-glow); transform: scale(1); }
@@ -325,38 +250,20 @@
       font-size: 0.76rem; font-weight: 600; cursor: pointer;
     }
 
-    /* Slim autoplay progress edge at bottom of top command bar */
-    .autoplay-edge {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: transparent;
-      pointer-events: none;
-    }
+    .autoplay-edge { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: transparent; pointer-events: none; }
     .autoplay-fill { height: 100%; width: 0%; background: var(--warning); transition: width 0.1s linear; }
 
-    /* Single-Row Compact Stepper */
     .stepper {
-      flex-shrink: 0;
-      display: grid;
+      flex-shrink: 0; display: grid;
       grid-template-columns: repeat(var(--step-count, 6), minmax(0, 1fr));
       gap: 0.38rem;
     }
 
     .step-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 0.32rem 0.55rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.3rem;
-      font-family: var(--font-sans);
-      color: var(--text-secondary);
-      transition: all var(--transition);
-      min-width: 0;
+      background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 0.32rem 0.55rem; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 0.3rem; font-family: var(--font-sans);
+      color: var(--text-secondary); transition: all var(--transition); min-width: 0;
     }
     .step-pill:hover { border-color: var(--accent); }
     .step-pill.active { background: var(--accent-glow); border-color: var(--accent); color: var(--text-primary); }
@@ -365,28 +272,13 @@
     .step-pill-num { font-size: 0.68rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
     .step-pill.completed .step-pill-num::after { content: " ✓"; color: var(--success); }
 
-    /* FLEX-1 STAGE PANEL (Automatically fills remaining height, ZERO SCROLL) */
     .stage-panel {
-      flex: 1;
-      min-height: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 0.55rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      box-shadow: var(--shadow-lg);
+      flex: 1; min-height: 0; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 0.55rem 0.75rem; display: flex; flex-direction: column;
+      gap: 0.4rem; box-shadow: var(--shadow-lg);
     }
 
-    .stage-header {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
+    .stage-header { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
     .stage-header-group { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
 
     .btn-mini-pill {
@@ -405,54 +297,19 @@
     }
 
     .svg-canvas-wrap {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      background: var(--bg-stage);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: pan-y;
+      flex: 1; min-height: 0; width: 100%; background: var(--bg-stage);
+      border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden;
+      display: flex; align-items: center; justify-content: center; touch-action: pan-y;
     }
+    .svg-canvas-wrap svg { width: 100%; height: 100%; display: block; direction: ltr; }
 
-    .svg-canvas-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      direction: ltr;
-    }
-
-    /* Compact Micro-Summary Bar below Stage */
     .step-micro-bar {
-      flex-shrink: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 0.48rem 0.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      flex-shrink: 0; background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 0.48rem 0.8rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
     }
-
-    .step-micro-text {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-width: 0;
-      flex: 1 1 260px;
-      flex-wrap: wrap;
-    }
-
-    .step-tag {
-      font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.55rem; border-radius: 999px;
-      background: var(--accent-glow); color: var(--accent); white-space: nowrap;
-    }
-
+    .step-micro-text { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1 1 260px; flex-wrap: wrap; }
+    .step-tag { font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.55rem; border-radius: 999px; background: var(--accent-glow); color: var(--accent); white-space: nowrap; }
     .step-micro-text h3 { font-size: 0.94rem; font-weight: 900; }
     .step-micro-hint { font-size: 0.82rem; color: var(--text-secondary); }
 
@@ -466,10 +323,9 @@
     .mini-btn.active-success { background: var(--success-bg); border-color: var(--success); color: var(--success); }
     .mini-btn.active-accent { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
 
-    /* Mobile Thumb Navigation Bar (hidden on Desktop) */
     .mobile-nav-bar { display: none; }
 
-    /* Modals (Explanation, Quiz, Fullscreen Zoom) */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 120;
       background: rgba(2, 6, 23, 0.76); backdrop-filter: blur(8px);
@@ -478,29 +334,20 @@
     .modal-backdrop[hidden] { display: none !important; }
 
     .modal-card {
-      width: 100%; max-width: 580px; max-height: 88dvh;
+      width: 100%; max-width: 620px; max-height: 88dvh;
       background: var(--bg-card); border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6);
       display: flex; flex-direction: column; overflow: hidden;
       animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .modal-card.zoom-card {
-      max-width: 96vw;
-      width: 96vw;
-      height: 90dvh;
-      max-height: 90dvh;
-    }
+    .modal-card.zoom-card { max-width: 96vw; width: 96vw; height: 90dvh; max-height: 90dvh; }
 
     @keyframes modalPop {
       from { opacity: 0; transform: scale(0.95) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .modal-header {
-      flex-shrink: 0; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border-color);
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-    }
+    .modal-header { flex-shrink: 0; padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
     .modal-close-btn {
       width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border-color);
       background: var(--bg-stage); color: var(--text-primary); font-size: 0.95rem; font-weight: 800;
@@ -508,10 +355,18 @@
     }
     .modal-close-btn:hover { border-color: var(--danger); color: var(--danger); }
 
-    .modal-body-scroll { padding: 1.1rem 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; }
-    .modal-body-scroll h3 { font-size: 1.24rem; font-weight: 900; line-height: 1.35; }
-    .narrative-body { color: var(--text-secondary); font-size: 0.96rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .modal-body-scroll { padding: 1.1rem 1.2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .modal-body-scroll h3 { font-size: 1.22rem; font-weight: 900; line-height: 1.35; }
+    .narrative-body { color: var(--text-secondary); font-size: 0.95rem; display: flex; flex-direction: column; gap: 0.55rem; }
     .narrative-body strong { color: var(--text-primary); }
+
+    .compare-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.2rem; }
+    .compare-row {
+      padding: 0.5rem 0.75rem; border-radius: 10px; background: var(--bg-stage);
+      border: 1px solid var(--border-color); font-size: 0.86rem; line-height: 1.5;
+    }
+    .compare-row strong { color: var(--accent); }
+    .compare-group-title { font-size: 0.84rem; font-weight: 800; color: var(--warning); margin-top: 0.3rem; }
 
     .salvager-tip {
       background: linear-gradient(135deg, var(--accent-glow), transparent);
@@ -519,18 +374,12 @@
     }
     .salvager-tip-title { font-weight: 800; color: var(--accent); margin-bottom: 0.15rem; display: flex; align-items: center; gap: 0.35rem; }
 
-    .zoom-svg-host {
-      flex: 1; min-height: 0; padding: 0.65rem; background: var(--bg-stage);
-      display: flex; align-items: center; justify-content: center;
-    }
+    .zoom-svg-host { flex: 1; min-height: 0; padding: 0.65rem; background: var(--bg-stage); display: flex; align-items: center; justify-content: center; }
     .zoom-svg-host svg { width: 100%; height: 100%; display: block; direction: ltr; }
 
-    .modal-footer {
-      flex-shrink: 0; padding: 0.75rem 1.1rem; border-top: 1px solid var(--border-color);
-      background: var(--bg-stage); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
-    }
+    .modal-footer { flex-shrink: 0; padding: 0.75rem 1.1rem; border-top: 1px solid var(--border-color); background: var(--bg-stage); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 
-    /* Quiz styles */
+    /* Quiz */
     .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
     .quiz-opt-btn {
       width: 100%; text-align: right; padding: 0.75rem 0.95rem; border-radius: 11px;
@@ -548,9 +397,6 @@
     .wire-flow { stroke-dasharray: 8 6; animation: flowDash 1s linear infinite; }
     .wire-flow-fast { stroke-dasharray: 10 6; animation: flowDash 0.45s linear infinite; }
 
-    /* =========================================================
-       MOBILE ZERO-SCROLL COMPACT LAYOUT (<= 768px)
-    ========================================================= */
     @media (max-width: 768px) {
       .header-inner { padding: 0.42rem 0.65rem; }
       .brand-logo { width: 32px; height: 32px; }
@@ -561,22 +407,17 @@
       body.lesson-mode .container { padding: 0.38rem 0.45rem calc(0.4rem + env(safe-area-inset-bottom)); }
       .lesson-shell { gap: 0.32rem; }
 
-      /* Compact Top Command Bar for Mobile */
       .command-bar { padding: 0.38rem 0.5rem; gap: 0.35rem; border-radius: 12px; }
       .command-title-side { width: 100%; justify-content: space-between; }
-      .command-title-side h2 { font-size: 0.86rem; max-width: 56vw; }
+      .command-title-side h2 { font-size: 0.84rem; max-width: 54vw; }
       .command-controls { width: 100%; justify-content: space-between; gap: 0.3rem; }
 
-      /* Hide desktop-only inline prev/next/reset from top bar -> move to thumb bar */
       #prevStepBtn, #nextStepBtn, #resetLessonBtn { display: none; }
 
       .command-controls .ctrl-btn { flex: 1; padding: 0.42rem 0.45rem; font-size: 0.78rem; }
       #speedToggleBtn { flex: 0 0 auto; padding: 0.38rem 0.5rem; }
 
-      /* Single-row horizontal scrollable stepper */
-      .stepper {
-        display: flex; overflow-x: auto; gap: 0.32rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      }
+      .stepper { display: flex; overflow-x: auto; gap: 0.32rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .stepper::-webkit-scrollbar { display: none; }
       .step-pill { flex-shrink: 0; min-width: 98px; padding: 0.25rem 0.48rem; }
       .step-pill-label { font-size: 0.72rem; }
@@ -590,15 +431,9 @@
       .step-micro-text h3 { font-size: 0.84rem; }
       .step-micro-hint { display: none; }
 
-      /* Mobile Bottom Thumb Bar inside 100dvh flex column */
       .mobile-nav-bar {
-        display: flex;
-        flex-shrink: 0;
-        gap: 0.35rem;
-        background: var(--bg-card);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
-        padding: 0.38rem 0.45rem;
+        display: flex; flex-shrink: 0; gap: 0.35rem;
+        background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.38rem 0.45rem;
       }
       .mobile-nav-bar .ctrl-btn { flex: 1; padding: 0.48rem 0.35rem; font-size: 0.8rem; }
       .mobile-nav-bar .ctrl-btn.compact-btn { flex: 0 0 auto; padding: 0.48rem 0.65rem; }
@@ -680,10 +515,9 @@
       <div class="lessons-grid" id="lessonsGrid"></div>
     </section>
 
-    <!-- VIEW 3: Lesson Workspace (ZERO-SCROLL 100dvh) -->
+    <!-- VIEW 3: Lesson Workspace -->
     <section id="view-lesson" class="view">
       <div class="lesson-shell">
-        <!-- TOP COMMAND BAR IN FRONT OF THE PAGE -->
         <div class="command-bar">
           <div class="command-title-side">
             <button type="button" class="btn-icon" id="backToLessonsBtn">➡ <span>الدروس</span></button>
@@ -707,10 +541,8 @@
           <div class="autoplay-edge"><div class="autoplay-fill" id="autoplayFill"></div></div>
         </div>
 
-        <!-- COMPACT SINGLE-ROW STEPPER -->
         <nav class="stepper" id="stepperNav" aria-label="خطوات الدرس"></nav>
 
-        <!-- LARGE FLEX-1 INTERACTIVE DIAGRAM STAGE -->
         <div class="stage-panel">
           <div class="stage-header">
             <div class="stage-header-group">
@@ -743,7 +575,6 @@
           </div>
         </div>
 
-        <!-- COMPACT MICRO-SUMMARY BAR -->
         <div class="step-micro-bar" aria-live="polite">
           <div class="step-micro-text">
             <span class="step-tag" id="stepTag"></span>
@@ -753,7 +584,6 @@
           <div id="stepInteractiveSlot"></div>
         </div>
 
-        <!-- MOBILE BOTTOM THUMB BAR -->
         <div class="mobile-nav-bar">
           <button type="button" class="ctrl-btn" id="mobPrevBtn">➡ السابق</button>
           <button type="button" class="ctrl-btn compact-btn" id="mobResetBtn" aria-label="إعادة ضبط">↺</button>
@@ -763,7 +593,7 @@
     </section>
   </main>
 
-  <!-- MODAL 1: CENTERED EXPLANATION POPUP -->
+  <!-- MODAL 1: EXPLANATION POPUP -->
   <div class="modal-backdrop" id="explanationModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalStepTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -835,8 +665,36 @@
           title: 'حوار الطبقات: عرض النتائج (Frontend / Backend / DB)',
           description: 'رحلة الطلب من ضغط زر البحث في الواجهة الأمامية إلى قاعدة البيانات والعودة ببطاقات النتائج.',
           duration: '7 مشاهد تفاعلية'
+        },
+        {
+          id: 'network-security',
+          number: 'الدرس 03',
+          title: 'تصميم أمان الشبكات (Network Security Architecture)',
+          description: 'تعرّف على طبقات الحماية (Firewall، VPN، DMZ)، والدفاع في العمق، والأجهزة الطرفية، والفرق بين الثقة التقليدية وZero Trust.',
+          duration: '6 مشاهد تفاعلية'
         }
       ];
+
+      const NETSEC_REVIEW_CARD_HTML = `
+        <div class="compare-group-title">1️⃣ أدوار طبقات الحماية الثلاث:</div>
+        <div class="compare-list">
+          <div class="compare-row"><strong>🧱 جدار الحماية (Firewall):</strong> يفحص ويصفّي حركة المرور ويمنع الاتصال غير المصرح به.</div>
+          <div class="compare-row"><strong>🔒 الشبكة الافتراضية الخاصة (VPN):</strong> تنشئ نفقاً آمناً وتشفّر الاتصال بين الأطراف.</div>
+          <div class="compare-row"><strong>🛡️ المنطقة المعزولة (DMZ):</strong> تعزل وتفصل الخوادم المواجهة للجمهور عن الشبكة الداخلية.</div>
+        </div>
+        <div class="compare-group-title">2️⃣ إجراءات الدفاع في العمق (Defense in Depth):</div>
+        <div class="compare-list">
+          <div class="compare-row"><strong>🚪 مدخل الشبكة:</strong> منع الاتصال غير المصرح به باستخدام جدار الحماية.</div>
+          <div class="compare-row"><strong>🔗 مسار الاتصال:</strong> تشفير الاتصال باستخدام الشبكة الافتراضية الخاصة (VPN).</div>
+          <div class="compare-row"><strong>🖥️ وضع الخوادم:</strong> فصل خوادم الجمهور عن الشبكة الداخلية بالمنطقة المعزولة (DMZ).</div>
+          <div class="compare-row"><strong>💻 الأجهزة الطرفية:</strong> تثبيت برنامج مكافحة الفيروسات والحفاظ على تحديث نظام التشغيل.</div>
+        </div>
+        <div class="compare-group-title">3️⃣ المقارنة (الثقة التقليدية vs الثقة المعدومة):</div>
+        <div class="compare-list">
+          <div class="compare-row"><strong>🏢 الأمان التقليدي:</strong> أي جهاز داخل نفس الشبكة يُمنح تلقائياً صلاحية الوصول لكافة البيانات والأنظمة.</div>
+          <div class="compare-row"><strong>🔐 الثقة المعدومة (Zero Trust):</strong> لا ثقة افتراضية داخل الشبكة؛ تحقق مستمر وصلاحيات محدودة لكل طلب أو جهاز.</div>
+        </div>
+      `;
 
       const LESSON_STEPS = {
         'https-tls': [
@@ -884,6 +742,7 @@
             caption: 'تدفق سريع للصور والنصوص بالتشفير المتماثل'
           }
         ],
+
         'frontend-backend-db': [
           {
             id: 0, shortLabel: 'المجسمات والطلب', tag: 'التمهيد والمشهد الافتتاحي',
@@ -935,6 +794,52 @@
             tip: 'اكتملت الرحلة: تفاعل ➔ تحقق واستعلام ➔ استرجاع ➔ بطاقات جاهزة!',
             caption: 'إغلاق Loading ورسم بطاقات النتائج للمستخدم ✔'
           }
+        ],
+
+        'network-security': [
+          {
+            id: 0, shortLabel: 'طبقات الحماية', tag: 'المشهد الافتتاحي',
+            title: 'تعريف طبقات الحماية الثلاث قبل بدء الحركة', protocolTag: 'Firewall • VPN • DMZ', sceneLabel: 'المشهد الافتتاحي: طبقات الحماية الثلاث',
+            body: `<p>قبل تحرّك البيانات داخل الشبكة، تعرّف على دور كل طبقة من طبقات الحماية الثلاث:</p><p>• <strong>جدار الحماية (Firewall):</strong> فحص وتصفية حركة المرور ومنع الاتصال غير المصرح به.<br>• <strong>الشبكة الافتراضية الخاصة (VPN):</strong> إنشاء نفق آمن وتشفير الاتصال بين الأطراف.<br>• <strong>المنطقة المعزولة (DMZ):</strong> عزل وفصل الخوادم المواجهة للجمهور عن الشبكة الداخلية.</p>`,
+            tip: 'فهم وظيفة كل طبقة قبل تحرّك الطلبات يجعل منطق الدفاع المتكامل واضحاً من البداية.',
+            caption: 'تعريف أدوار: جدار الحماية، VPN، والمنطقة المعزولة DMZ'
+          },
+          {
+            id: 1, shortLabel: '1. مدخل الشبكة', tag: 'الدفاع في العمق • الطبقة 1',
+            title: 'مدخل الشبكة: جدار الحماية (Firewall)', protocolTag: 'Defense in Depth (1/4)', sceneLabel: 'الطبقة 1: مدخل الشبكة',
+            body: `<p>الحماية لا تعتمد على نقطة واحدة؛ في <strong>الدفاع في العمق (Defense in Depth)</strong> تتدرج الحماية عبر أربع طبقات.</p><p><strong>الطبقة الأولى (مدخل الشبكة):</strong> الإجراء العملي هو <strong>منع الاتصال غير المصرح به باستخدام جدار الحماية</strong>، بحيث يمر الطلب المصرح به فقط وتُرفض المحاولات غير المصرح بها.</p>`,
+            tip: 'جدار الحماية هو خط الدفاع الأول عند مدخل الشبكة، لكنه ليس الوحيد!',
+            caption: 'الطبقة 1 (مدخل الشبكة): منع الاتصال غير المصرح به بجدار الحماية'
+          },
+          {
+            id: 2, shortLabel: '2. مسار الاتصال', tag: 'الدفاع في العمق • الطبقة 2',
+            title: 'مسار الاتصال: الشبكة الافتراضية الخاصة (VPN)', protocolTag: 'Defense in Depth (2/4)', sceneLabel: 'الطبقة 2: مسار الاتصال',
+            body: `<p><strong>الطبقة الثانية (مسار الاتصال):</strong> حتى بعد السماح بالاتصال، نحتاج حماية البيانات أثناء عبورها عبر الشبكة.</p><p>الإجراء العملي هنا هو <strong>تشفير الاتصال باستخدام الشبكة الافتراضية الخاصة (VPN)</strong> عبر نفق آمن بين الأطراف.</p>`,
+            tip: 'جدار الحماية يتحكم في «من يمر»، بينما VPN تحمي «ما يمر» داخل نفق مشفّر.',
+            caption: 'الطبقة 2 (مسار الاتصال): تشفير الاتصال عبر نفق VPN آمن'
+          },
+          {
+            id: 3, shortLabel: '3. وضع الخوادم', tag: 'الدفاع في العمق • الطبقة 3',
+            title: 'وضع الخوادم: المنطقة المعزولة (DMZ)', protocolTag: 'Defense in Depth (3/4)', sceneLabel: 'الطبقة 3: وضع الخوادم',
+            body: `<p><strong>الطبقة الثالثة (وضع الخوادم):</strong> الخوادم التي يتفاعل معها الجمهور هي الأكثر عرضة للمخاطر.</p><p>الإجراء العملي هو <strong>فصل الخوادم المواجهة للجمهور عن الشبكة الداخلية باستخدام المنطقة المعزولة (DMZ)</strong>، حتى لا ينفتح الطريق نحو الشبكة الداخلية إذا تعرّض خادم عام للخطر.</p>`,
+            tip: 'عزل خوادم الجمهور في DMZ يمنع انتقال الخطر مباشرة إلى الأنظمة الداخلية.',
+            caption: 'الطبقة 3 (وضع الخوادم): فصل خوادم الجمهور في المنطقة المعزولة DMZ'
+          },
+          {
+            id: 4, shortLabel: '4. الأجهزة الطرفية', tag: 'الدفاع في العمق • الطبقة 4',
+            title: 'الأجهزة الطرفية: مكافحة الفيروسات والتحديثات', protocolTag: 'Defense in Depth (4/4)', sceneLabel: 'الطبقة 4: الأجهزة الطرفية',
+            body: `<p><strong>الطبقة الرابعة (الأجهزة الطرفية):</strong> الحماية تصل إلى كل جهاز حاسوب أو طرفية داخل الشبكة.</p><p>الإجراء العملي هنا هو <strong>تثبيت برنامج مكافحة الفيروسات</strong> و<strong>الحفاظ على تحديث نظام التشغيل</strong> لإغلاق الثغرات وحماية الطرفيات.</p>`,
+            tip: 'تأمين الشبكة لا يكتمل إذا تُركت الأجهزة الطرفية بدون مكافحة فيروسات وتحديث للنظام!',
+            caption: 'الطبقة 4 (الأجهزة الطرفية): مكافحة الفيروسات وتحديث نظام التشغيل'
+          },
+          {
+            id: 5, shortLabel: 'الثقة المعدومة', tag: 'مقارنة ختامية • Zero Trust',
+            title: 'الثقة المعدومة (Zero Trust) مقارنةً بالأمان التقليدي', protocolTag: 'Traditional vs Zero Trust', sceneLabel: 'المشهد الختامي: الثقة المعدومة والمراجعة',
+            hasNetSecSummary: true,
+            body: `<p><strong>الأمان / الثقة التقليدية:</strong> أي جهاز مادام موجوداً على نفس الشبكة يُمنح تلقائياً صلاحية الوصول إلى كافة البيانات والأنظمة الحساسة.</p><p><strong>الثقة المعدومة (Zero Trust):</strong> لا ثقة افتراضية لمجرد التواجد داخل الشبكة؛ كل طلب أو جهاز يخضع <strong>للتحقق المستمر والصلاحيات المحدودة</strong> قبل الوصول لأي مورد.</p><hr style="border:none;border-top:1px solid var(--border-color);margin:0.3rem 0;"><strong>بطاقة مراجعة سريعة (فاهم مش حافظ):</strong>${NETSEC_REVIEW_CARD_HTML}`,
+            tip: 'القاعدة الذهبية: طبّق الدفاع في العمق عبر الطبقات الأربع، ولا تمنح أي جهاز داخل الشبكة ثقة تلقائية!',
+            caption: 'الثقة التقليدية تمنح وصولاً تلقائياً — وZero Trust تتحقق دائماً بصلاحيات محدودة'
+          }
         ]
       };
 
@@ -978,44 +883,53 @@
             correct: 1,
             explain: 'الواجهة الخلفية ترتب البيانات وتغلفها بصيغة JSON الخفيفة لتُعرض كبطاقات.'
           }
+        ],
+        'network-security': [
+          {
+            q: 'لماذا نضع الخوادم المواجهة للجمهور داخل المنطقة المعزولة (DMZ)؟',
+            options: ['لفصلها وعزلها عن الشبكة الداخلية حتى لا يتكشف الداخل عند تعرضها للخطر', 'لإلغاء الحاجة إلى جدار الحماية', 'لزيادة سرعة المعالج'],
+            correct: 0,
+            explain: 'دور المنطقة المعزولة (DMZ) هو عزل الخوادم المواجهة للجمهور وفصلها عن الشبكة الداخلية.'
+          },
+          {
+            q: 'ما الإجراء العملي الصحيح لحماية طبقة «الأجهزة الطرفية» في الدفاع في العمق؟',
+            options: ['تثبيت برنامج مكافحة الفيروسات والحفاظ على تحديث نظام التشغيل', 'إزالة جدار الحماية من مدخل الشبكة', 'منح كل جهاز صلاحية الوصول لكافة البيانات'],
+            correct: 0,
+            explain: 'الأجهزة الطرفية تُحمى بتثبيت مكافحة الفيروسات والحفاظ على تحديث نظام التشغيل باستمرار.'
+          },
+          {
+            q: 'ما الفرق الجوهري بين الأمان التقليدي ومبدأ الثقة المعدومة (Zero Trust)؟',
+            options: ['الثقة المعدومة تمنح وصولاً تلقائياً لكل جهاز داخل الشبكة', 'في الثقة المعدومة لا ثقة افتراضية داخل الشبكة؛ يخضع كل طلب للتحقق المستمر والصلاحيات المحدودة', 'الأمان التقليدي يستخدم VPN فقط'],
+            correct: 1,
+            explain: 'الأمان التقليدي يثق تلقائياً بأي جهاز على نفس الشبكة، بينما Zero Trust يفرض التحقق المستمر والصلاحيات المحدودة.'
+          }
         ]
       };
 
       const SEARCH_TOPICS = {
-        'تشفير': {
-          label: 'تشفير', enTag: 'encryption',
-          cards: [
-            { title: 'مبادئ التشفير المتماثل', meta: '5 دقائق • أساسي' },
-            { title: 'المفتاح العام والشهادات', meta: '7 دقائق • عملي' }
-          ]
-        },
-        'شبكات': {
-          label: 'شبكات', enTag: 'networks',
-          cards: [
-            { title: 'كيف يعمل HTTP و HTTPS', meta: '6 دقائق • أساسي' },
-            { title: 'رحلة حزمة البيانات', meta: '8 دقائق • عملي' }
-          ]
-        }
+        'تشفير': { label: 'تشفير', enTag: 'encryption', cards: [{ title: 'مبادئ التشفير المتماثل', meta: '5 دقائق • أساسي' }, { title: 'المفتاح العام والشهادات', meta: '7 دقائق • عملي' }] },
+        'شبكات': { label: 'شبكات', enTag: 'networks', cards: [{ title: 'كيف يعمل HTTP و HTTPS', meta: '6 دقائق • أساسي' }, { title: 'رحلة حزمة البيانات', meta: '8 دقائق • عملي' }] }
       };
 
       /* =========================================================
          2. STATE & STORAGE
       ========================================================= */
-      const STORAGE_KEY = 'almunqith_fahim_v3';
+      const STORAGE_KEY = 'almunqith_fahim_v4';
       const defaultState = {
         theme: 'dark',
         currentView: 'welcome',
         activeLessonId: 'https-tls',
         lessonProgress: {
           'https-tls': { currentStep: 0, completedSteps: [], completed: false },
-          'frontend-backend-db': { currentStep: 0, completedSteps: [], completed: false }
+          'frontend-backend-db': { currentStep: 0, completedSteps: [], completed: false },
+          'network-security': { currentStep: 0, completedSteps: [], completed: false }
         }
       };
 
       const cloneDefault = () => JSON.parse(JSON.stringify(defaultState));
       let state = (() => {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('almunqith_fahim_v3');
           if (!raw) return cloneDefault();
           const parsed = JSON.parse(raw);
           const validId = LESSONS.some(l => l.id === parsed.activeLessonId) ? parsed.activeLessonId : LESSONS[0].id;
@@ -1140,7 +1054,7 @@
       });
 
       /* =========================================================
-         5. STEPPER, SUMMARY BAR & MODALS (EXPLAIN / ZOOM / QUIZ)
+         5. STEPPER, SUMMARY BAR & MODALS
       ========================================================= */
       function renderStepper(cur) {
         const steps = getActiveSteps(), prog = getLessonProgress();
@@ -1178,6 +1092,20 @@
         explanationModal.hidden = false;
         $('closeExplainModalBtn').focus();
       }
+
+      function openNetSecReviewCard() {
+        if (isPlaying) stopAutoplay();
+        closeZoomModal();
+        $('modalStepTag').textContent = '📋 بطاقة مراجعة سريعة (فاهم مش حافظ)';
+        $('modalStepTitle').textContent = 'ملخص تصميم أمان الشبكات في سطر واحد لكل نقطة';
+        $('modalStepDescription').innerHTML = NETSEC_REVIEW_CARD_HTML;
+        $('modalStepTip').textContent = 'اربط كل طبقة بإجرائها العملي: جدار الحماية (المدخل) ➔ VPN (المسار) ➔ DMZ (الخوادم) ➔ مكافحة الفيروسات والتحديث (الأجهزة الطرفية) ➔ Zero Trust (التحقق المستمر).';
+        $('modalPrevBtn').disabled = false;
+        $('modalNextBtn').disabled = true;
+        explanationModal.hidden = false;
+        $('closeExplainModalBtn').focus();
+      }
+
       function closeExplanationModal() { explanationModal.hidden = true; }
 
       $('openExplainBtn').addEventListener('click', openExplanationModal);
@@ -1223,7 +1151,6 @@
           $('stageProtocolTag').textContent = step.protocolTag;
         }
 
-        // Pulse explain button subtly when step changes
         const exBtn = $('openExplainBtn');
         exBtn.classList.remove('explain-pulse');
         void exBtn.offsetWidth;
@@ -1254,6 +1181,11 @@
           $('btnQEnc').addEventListener('click', () => { lesson2Query = 'تشفير'; renderNarrative(step, total); renderSvgScene(step.id); });
           $('btnQNet').addEventListener('click', () => { lesson2Query = 'شبكات'; renderNarrative(step, total); renderSvgScene(step.id); });
           $('btnTriggerSearch').addEventListener('click', () => { stopAutoplay(); goToStep(1); });
+        } else if (step.hasNetSecSummary) {
+          slot.innerHTML = `<div class="mini-toggle-group">
+            <button type="button" class="mini-btn active-accent" id="btnNsReview">📋 بطاقة المراجعة السريعة</button>
+          </div>`;
+          $('btnNsReview').addEventListener('click', openNetSecReviewCard);
         }
       }
 
@@ -1314,7 +1246,7 @@
       quizModal.addEventListener('click', (e) => { if (e.target === quizModal) closeQuizModal(); });
 
       /* =========================================================
-         6. LESSON 1 SVG (LARGE NO-CAPTION VIEWBOX: 800x440 / 420x480)
+         6. LESSON 1 SVG (HTTPS / TLS)
       ========================================================= */
       function renderHttpsTlsScene(idx) {
         const mob = isMobile();
@@ -1379,7 +1311,7 @@
             <text x="${bw / 2}" y="${mob ? 56 : 120}" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="15" font-weight="800">ملفات صفحة Facebook</text>
             <text x="${bw / 2}" y="${mob ? 88 : 158}" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="13.5">بانتظار الطلب...</text>`;
           const p = svgPkt(138, 36, '#0284c7', '#7dd3fc', 'أريد Facebook!', 'Cairo, sans-serif', 13.5);
-          animateTranslate(p, mob ? 210 : 480, mob ? 210 : 220, mob ? 210 : 320, mob ? 270 : 220, 1100, 100);
+          animateTranslate(p, mob ? 210 : 450, mob ? 212 : 220, mob ? 210 : 350, mob ? 266 : 220, 1100, 100);
 
         } else if (idx === 1) {
           const isTls = step1Mode === 'tls';
@@ -1401,7 +1333,7 @@
               <text x="0" y="18" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono, monospace" font-size="12.5">pass=123456 😱</text>`;
             layerActors.appendChild(spy);
             const p = svgPkt(124, 34, '#881337', '#fb7185', 'pass=123456', 'IBM Plex Mono, monospace', 12.5, false);
-            animateTranslate(p, mob ? 115 : 480, mob ? 208 : 205, mob ? 115 : 320, mob ? 270 : 205, 1200, 120);
+            animateTranslate(p, mob ? 115 : 455, mob ? 212 : 205, mob ? 115 : 345, mob ? 266 : 205, 1200, 120);
           } else {
             layerTunnel.innerHTML = mob
               ? `<rect x="82" y="194" width="66" height="92" rx="24" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
@@ -1423,7 +1355,7 @@
               <text x="0" y="18" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="12.5">9f#aK!x9Q 😵</text>`;
             layerActors.appendChild(spy);
             const p = svgPkt(118, 34, '#065f46', '#34d399', '🔒 9f#aK!x9', 'IBM Plex Mono, monospace', 12.5, false);
-            animateTranslate(p, mob ? 115 : 480, mob ? 208 : 205, mob ? 115 : 320, mob ? 270 : 205, 1200, 120);
+            animateTranslate(p, mob ? 115 : 455, mob ? 212 : 205, mob ? 115 : 345, mob ? 266 : 205, 1200, 120);
           }
 
         } else if (idx === 2) {
@@ -1436,16 +1368,16 @@
             <text x="${bw / 2}" y="${mob ? 38 : 96}" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="15" font-weight="800">استلام المفتاح العام 🔑</text>
             <text x="${bw / 2}" y="${mob ? 76 : 154}" text-anchor="middle" direction="rtl" fill="#e0e7ff" font-family="Cairo, sans-serif" font-size="13.5">قفل الرسالة (لا يفكها إلا 🔐)</text>`;
           sVp.innerHTML = `<rect width="${bw}" height="${sh}" rx="10" fill="#0b1120" stroke="#f59e0b"/>
-            <rect x="12" y="${mob ? 12 : 24}" width="${mob ? 166 : bw - 24}" height="${mob ? 108 : 108}" rx="9" fill="#291d09" stroke="#f59e0b"/>
+            <rect x="12" y="${mob ? 12 : 24}" width="${mob ? 166 : bw - 24}" height="108" rx="9" fill="#291d09" stroke="#f59e0b"/>
             <text x="${mob ? 95 : bw / 2}" y="${mob ? 56 : 70}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="800">🔐 المفتاح الخاص</text>
             <text x="${mob ? 95 : bw / 2}" y="${mob ? 84 : 100}" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="12">سري داخل الخادم</text>
-            <rect x="${mob ? 190 : 12}" y="${mob ? 12 : 152}" width="${mob ? 166 : bw - 24}" height="${mob ? 108 : 108}" rx="9" fill="#1e1b4b" stroke="#818cf8"/>
+            <rect x="${mob ? 190 : 12}" y="${mob ? 12 : 152}" width="${mob ? 166 : bw - 24}" height="108" rx="9" fill="#1e1b4b" stroke="#818cf8"/>
             <text x="${mob ? 273 : bw / 2}" y="${mob ? 56 : 198}" text-anchor="middle" direction="rtl" fill="#a5b4fc" font-family="Cairo, sans-serif" font-size="14" font-weight="800">🔑 المفتاح العام</text>
             <text x="${mob ? 273 : bw / 2}" y="${mob ? 84 : 228}" text-anchor="middle" direction="rtl" fill="#c7d2fe" font-family="Cairo, sans-serif" font-size="12">للجميع للقفل</text>`;
           const p1 = svgPkt(126, 34, '#312e81', '#a5b4fc', '🔑 المفتاح العام', 'Cairo, sans-serif', 12.5);
-          animateTranslate(p1, mob ? 280 : 320, mob ? 270 : 190, mob ? 280 : 480, mob ? 208 : 190, 1000, 100, () => {
+          animateTranslate(p1, mob ? 280 : 345, mob ? 266 : 190, mob ? 280 : 455, mob ? 212 : 190, 1000, 100, () => {
             const p2 = svgPkt(138, 34, '#4c1d95', '#fbbf24', '📦 مقفول بـ 🔑', 'Cairo, sans-serif', 12.5);
-            animateTranslate(p2, mob ? 140 : 480, mob ? 208 : 256, mob ? 140 : 320, mob ? 270 : 256, 1000, 80);
+            animateTranslate(p2, mob ? 140 : 450, mob ? 212 : 256, mob ? 140 : 350, mob ? 266 : 256, 1000, 80);
           });
 
         } else if (idx === 3) {
@@ -1463,9 +1395,9 @@
             <g id="cc2" opacity="0.22"><text x="${bw / 2}" y="${mob ? 56 : 130}" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">✔ التاريخ ساري المفعول</text></g>
             <g id="cc3" opacity="0.22"><text x="${bw / 2}" y="${mob ? 84 : 186}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="900">✔ توقيع CA صحيح 🎉</text></g>`;
           const p1 = svgPkt(118, 32, '#0284c7', '#7dd3fc', 'أثبت هويتك!', 'Cairo, sans-serif', 12.5);
-          animateTranslate(p1, mob ? 140 : 480, mob ? 208 : 190, mob ? 140 : 320, mob ? 270 : 190, 800, 80, () => {
+          animateTranslate(p1, mob ? 140 : 455, mob ? 212 : 190, mob ? 140 : 345, mob ? 266 : 190, 800, 80, () => {
             const p2 = svgPkt(126, 32, '#065f46', '#34d399', '📜 شهادة الموقع', 'Cairo, sans-serif', 12.5);
-            animateTranslate(p2, mob ? 280 : 320, mob ? 270 : 256, mob ? 280 : 480, mob ? 208 : 256, 850, 80);
+            animateTranslate(p2, mob ? 280 : 345, mob ? 266 : 256, mob ? 280 : 455, mob ? 212 : 256, 850, 80);
           });
           schedule(() => $('cc1')?.setAttribute('opacity', '1'), 1750);
           schedule(() => $('cc2')?.setAttribute('opacity', '1'), 2150);
@@ -1486,7 +1418,7 @@
             <text id="sKey" x="${bw / 2}" y="${mob ? 76 : 136}" text-anchor="middle" fill="#fde68a" font-family="IBM Plex Mono, monospace" font-size="13.5" opacity="0.2">AES-256: K9#mP4!</text>
             <text id="hsS" x="${bw / 2}" y="${mob ? 110 : 196}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800" opacity="0">✔ مستعد لإرسال Facebook</text>`;
           const p = svgPkt(138, 34, '#92400e', '#fbbf24', '🔐 تبادل سر الجلسة', 'Cairo, sans-serif', 12.5);
-          animateTranslate(p, mob ? 210 : 480, mob ? 208 : 220, mob ? 210 : 320, mob ? 270 : 220, 1150, 120);
+          animateTranslate(p, mob ? 210 : 450, mob ? 212 : 220, mob ? 210 : 350, mob ? 266 : 220, 1150, 120);
           schedule(() => { $('sKey')?.setAttribute('opacity', '1'); $('hsB')?.setAttribute('opacity', '1'); $('hsS')?.setAttribute('opacity', '1'); }, 1300);
 
         } else if (idx === 5) {
@@ -1510,92 +1442,71 @@
             <text x="${bw / 2}" y="${mob ? 114 : 184}" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="12.5">كلفة حسابية منخفضة</text>`;
           const spawn = () => {
             const p = svgPkt(110, 30, '#15803d', '#86efac', '🗝️ حزمة صفحة', 'Cairo, sans-serif', 12);
-            animateTranslate(p, mob ? 210 : 320, mob ? 270 : 220, mob ? 210 : 480, mob ? 208 : 220, 820, 0, () => p.remove());
+            animateTranslate(p, mob ? 210 : 345, mob ? 266 : 220, mob ? 210 : 455, mob ? 212 : 220, 820, 0, () => p.remove());
           };
           spawn(); scheduleInterval(spawn, 1000);
         }
       }
 
       /* =========================================================
-         7. LESSON 2 SVG (LARGE WIDER CARDS + ACTIVE FOCUS DIMMING)
+         7. LESSON 2 SVG (FRONTEND / BACKEND / DB — PACKETS NEVER COVER TEXT)
       ========================================================= */
       function renderThreeTierScene(idx) {
         const mob = isMobile(), topic = SEARCH_TOPICS[lesson2Query] || SEARCH_TOPICS['تشفير'];
-        // Active-layer focus map (dim non-participating tier in each step!)
-        const activeMap = {
-          0: [true, true, true],
-          1: [true, true, false],
-          2: [false, true, false],
-          3: [false, true, true],
-          4: [false, true, true],
-          5: [true, true, false],
-          6: [true, true, true]
-        }[idx];
-        const [feOn, beOn, dbOn] = activeMap;
+        const [feOn, beOn, dbOn] = { 0:[1,1,1], 1:[1,1,0], 2:[0,1,0], 3:[0,1,1], 4:[0,1,1], 5:[1,1,0], 6:[1,1,1] }[idx];
 
         if (!mob) {
           tlsSvg.setAttribute('viewBox', '0 0 800 440');
-          // 3 wide cards (w=220 each, gaps=52 each -> total 20+220+52+220+52+220+16 = 800)
-          nodeBrowser.setAttribute('transform', 'translate(562, 22)');
-          nodeBrowser.setAttribute('opacity', feOn ? '1' : '0.42');
+          nodeBrowser.setAttribute('transform', 'translate(562, 22)'); nodeBrowser.setAttribute('opacity', feOn ? '1' : '0.42');
           nodeBrowser.innerHTML = `<rect width="220" height="396" rx="16" fill="url(#browserGrad)" stroke="#38bdf8" stroke-width="${feOn ? 2.5 : 1.2}"/>
             <rect width="220" height="46" rx="16" fill="#0f172a"/><rect y="24" width="220" height="22" fill="#0f172a"/>
             <text x="110" y="22" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">🖥️ الواجهة الأمامية</text>
-            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Frontend (UI)</text>
-            <g id="feVp" transform="translate(12, 56)"></g>`;
+            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Frontend (UI)</text><g id="feVp" transform="translate(12, 56)"></g>`;
 
-          nodeServer.setAttribute('transform', 'translate(290, 22)');
-          nodeServer.setAttribute('opacity', beOn ? '1' : '0.42');
+          nodeServer.setAttribute('transform', 'translate(290, 22)'); nodeServer.setAttribute('opacity', beOn ? '1' : '0.42');
           nodeServer.innerHTML = `<rect width="220" height="396" rx="16" fill="url(#serverGrad)" stroke="#fbbf24" stroke-width="${beOn ? 2.5 : 1.2}"/>
             <rect width="220" height="46" rx="16" fill="#0f172a"/><rect y="24" width="220" height="22" fill="#0f172a"/>
             <text x="110" y="22" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">⚙️ الواجهة الخلفية</text>
-            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Backend (API)</text>
-            <g id="beVp" transform="translate(12, 56)"></g>`;
+            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Backend (API)</text><g id="beVp" transform="translate(12, 56)"></g>`;
 
-          nodeDatabase.setAttribute('transform', 'translate(18, 22)');
-          nodeDatabase.setAttribute('opacity', dbOn ? '1' : '0.42');
+          nodeDatabase.setAttribute('transform', 'translate(18, 22)'); nodeDatabase.setAttribute('opacity', dbOn ? '1' : '0.42');
           nodeDatabase.innerHTML = `<rect width="220" height="396" rx="16" fill="url(#dbGrad)" stroke="#a78bfa" stroke-width="${dbOn ? 2.5 : 1.2}"/>
             <rect width="220" height="46" rx="16" fill="#0f172a"/><rect y="24" width="220" height="22" fill="#0f172a"/>
             <text x="110" y="22" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">🗄️ قاعدة البيانات</text>
-            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Database (DB)</text>
-            <g id="dbVp" transform="translate(12, 56)"></g>`;
+            <text x="110" y="40" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Database (DB)</text><g id="dbVp" transform="translate(12, 56)"></g>`;
 
-          layerTunnel.innerHTML = `
-            <line x1="510" y1="220" x2="562" y2="220" stroke="var(--svg-wire-idle)" stroke-width="3.5" stroke-dasharray="6 5"/>
+          layerTunnel.innerHTML = `<line x1="510" y1="220" x2="562" y2="220" stroke="var(--svg-wire-idle)" stroke-width="3.5" stroke-dasharray="6 5"/>
             <line x1="238" y1="220" x2="290" y2="220" stroke="var(--svg-wire-idle)" stroke-width="3.5" stroke-dasharray="6 5"/>`;
         } else {
           tlsSvg.setAttribute('viewBox', '0 0 420 480');
-          nodeBrowser.setAttribute('transform', 'translate(14, 8)');
-          nodeBrowser.setAttribute('opacity', feOn ? '1' : '0.45');
-          nodeBrowser.innerHTML = `<rect width="392" height="132" rx="13" fill="url(#browserGrad)" stroke="#38bdf8" stroke-width="${feOn ? 2.5 : 1.2}"/>
+          nodeBrowser.setAttribute('transform', 'translate(14, 8)'); nodeBrowser.setAttribute('opacity', feOn ? '1' : '0.45');
+          nodeBrowser.innerHTML = `<rect width="392" height="130" rx="13" fill="url(#browserGrad)" stroke="#38bdf8" stroke-width="${feOn ? 2.5 : 1.2}"/>
             <rect width="392" height="30" rx="13" fill="#0f172a"/><rect y="15" width="392" height="15" fill="#0f172a"/>
             <text x="275" y="21" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🖥️ الواجهة الأمامية</text>
-            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Frontend</text>
-            <g id="feVp" transform="translate(10, 36)"></g>`;
+            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Frontend</text><g id="feVp" transform="translate(10, 35)"></g>`;
 
-          nodeServer.setAttribute('transform', 'translate(14, 174)');
-          nodeServer.setAttribute('opacity', beOn ? '1' : '0.45');
-          nodeServer.innerHTML = `<rect width="392" height="132" rx="13" fill="url(#serverGrad)" stroke="#fbbf24" stroke-width="${beOn ? 2.5 : 1.2}"/>
+          nodeServer.setAttribute('transform', 'translate(14, 175)'); nodeServer.setAttribute('opacity', beOn ? '1' : '0.45');
+          nodeServer.innerHTML = `<rect width="392" height="130" rx="13" fill="url(#serverGrad)" stroke="#fbbf24" stroke-width="${beOn ? 2.5 : 1.2}"/>
             <rect width="392" height="30" rx="13" fill="#0f172a"/><rect y="15" width="392" height="15" fill="#0f172a"/>
             <text x="275" y="21" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="900">⚙️ الواجهة الخلفية</text>
-            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Backend</text>
-            <g id="beVp" transform="translate(10, 36)"></g>`;
+            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Backend</text><g id="beVp" transform="translate(10, 35)"></g>`;
 
-          nodeDatabase.setAttribute('transform', 'translate(14, 340)');
-          nodeDatabase.setAttribute('opacity', dbOn ? '1' : '0.45');
-          nodeDatabase.innerHTML = `<rect width="392" height="132" rx="13" fill="url(#dbGrad)" stroke="#a78bfa" stroke-width="${dbOn ? 2.5 : 1.2}"/>
+          nodeDatabase.setAttribute('transform', 'translate(14, 342)'); nodeDatabase.setAttribute('opacity', dbOn ? '1' : '0.45');
+          nodeDatabase.innerHTML = `<rect width="392" height="130" rx="13" fill="url(#dbGrad)" stroke="#a78bfa" stroke-width="${dbOn ? 2.5 : 1.2}"/>
             <rect width="392" height="30" rx="13" fill="#0f172a"/><rect y="15" width="392" height="15" fill="#0f172a"/>
             <text x="275" y="21" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🗄️ قاعدة البيانات</text>
-            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Database</text>
-            <g id="dbVp" transform="translate(10, 36)"></g>`;
+            <text x="72" y="21" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Database</text><g id="dbVp" transform="translate(10, 35)"></g>`;
 
-          layerTunnel.innerHTML = `
-            <line x1="210" y1="140" x2="210" y2="174" stroke="var(--svg-wire-idle)" stroke-width="3" stroke-dasharray="5 5"/>
-            <line x1="210" y1="306" x2="210" y2="340" stroke="var(--svg-wire-idle)" stroke-width="3" stroke-dasharray="5 5"/>`;
+          layerTunnel.innerHTML = `<line x1="210" y1="138" x2="210" y2="175" stroke="var(--svg-wire-idle)" stroke-width="3" stroke-dasharray="5 5"/>
+            <line x1="210" y1="305" x2="210" y2="342" stroke="var(--svg-wire-idle)" stroke-width="3" stroke-dasharray="5 5"/>`;
         }
 
-        const feVp = $('feVp'), beVp = $('beVp'), dbVp = $('dbVp');
-        const w = mob ? 372 : 196, h = mob ? 86 : 326;
+        const feVp = $('feVp'), beVp = $('beVp'), dbVp = $('dbVp'), w = mob ? 372 : 196, h = mob ? 85 : 326;
+        const sendInGap = (pkt, yDesk, x0Desk, x1Desk, y0Mob, y1Mob, delay = 100) => {
+          animateTranslate(pkt, mob ? 210 : x0Desk, mob ? y0Mob : yDesk, mob ? 210 : x1Desk, mob ? y1Mob : yDesk, 900, delay, () => {
+            if (!mob) schedule(() => pkt.setAttribute('opacity', '0'), 350);
+          });
+        };
 
         const drawFeSearch = (loading, pulse) => {
           feVp.innerHTML = mob
@@ -1604,9 +1515,8 @@
                <text x="254" y="29" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">🔍 ${topic.label}</text>
                <rect x="12" y="8" width="124" height="32" rx="7" fill="#0284c7"/>
                <text x="74" y="29" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">عرض النتائج</text>
-               ${loading ? `<rect x="12" y="48" width="348" height="30" rx="7" fill="#0f2537" stroke="#38bdf8"/>
-                 <text x="186" y="68" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="13" font-weight="800">⏳ جاري التحميل (Loading...)</text>`
-                 : `<text x="186" y="68" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="13">طبقة العرض والتفاعل للمستخدم</text>`}`
+               ${loading ? `<rect x="12" y="47" width="348" height="30" rx="7" fill="#0f2537" stroke="#38bdf8"/><text x="186" y="67" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="13" font-weight="800">⏳ جاري التحميل (Loading...)</text>`
+                 : `<text x="186" y="67" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="13">طبقة العرض والتفاعل للمستخدم</text>`}`
             : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#1e293b"/>
                <rect x="14" y="26" width="168" height="36" rx="8" fill="#16223b" stroke="#38bdf8"/>
                <text x="98" y="49" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="700">🔍 ${topic.label}</text>
@@ -1615,125 +1525,342 @@
                ${pulse ? `<circle cx="98" cy="92" r="21" fill="none" stroke="#fbbf24" stroke-width="2.5"/>` : ''}
                ${loading ? `<rect x="14" y="140" width="168" height="100" rx="10" fill="#0f2537" stroke="#38bdf8" stroke-dasharray="4 3"/>
                  <text x="98" y="176" text-anchor="middle" font-size="22">⏳</text>
-                 <text x="98" y="204" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">جاري التحميل...</text>
-                 <text x="98" y="226" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono, monospace" font-size="11.5">Loading</text>`
-                 : `<text x="98" y="180" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="13">طبقة العرض والتفاعل</text>
-                    <text x="98" y="206" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="12.5">على شاشة المستخدم</text>`}`;
+                 <text x="98" y="204" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">جاري التحميل...</text>`
+                 : `<text x="98" y="180" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="13">طبقة العرض والتفاعل</text>`}`;
         };
 
         if (idx === 0) {
           drawFeSearch(false, true);
-          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/>
-            <text x="${w / 2}" y="${mob ? 34 : 112}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🧠 العقل الوسيط</text>
-            <text x="${w / 2}" y="${mob ? 62 : 154}" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">يستقبل • يتحقق • ينسّق</text>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/>
-            <text x="${w / 2}" y="${mob ? 34 : 112}" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🗂️ المخزن المنظّم</text>
-            <text x="${w / 2}" y="${mob ? 62 : 154}" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">يحفظ السجلات ويرجعها</text>`;
-          const p = svgPkt(152, 32, '#0284c7', '#7dd3fc', `GET /results?q=${topic.enTag}`, 'IBM Plex Mono, monospace', 11, false);
-          animateTranslate(p, mob ? 210 : 570, mob ? 142 : 220, mob ? 210 : 500, mob ? 172 : 220, 1000, 280);
-
+          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/><text x="${w / 2}" y="${mob ? 34 : 112}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🧠 العقل الوسيط</text><text x="${w / 2}" y="${mob ? 62 : 154}" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">يستقبل • يتحقق • ينسّق</text>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/><text x="${w / 2}" y="${mob ? 34 : 112}" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🗂️ المخزن المنظّم</text><text x="${w / 2}" y="${mob ? 62 : 154}" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13">يحفظ السجلات ويرجعها</text>`;
+          const p = svgPkt(156, 28, '#0284c7', '#7dd3fc', `GET /results?q=${topic.enTag}`, 'IBM Plex Mono, monospace', 11, false);
+          sendInGap(p, 220, 562, 510, 146, 156, 220);
         } else if (idx === 1) {
           drawFeSearch(true, false);
-          layerTunnel.innerHTML += mob
-            ? `<line x1="210" y1="140" x2="210" y2="174" stroke="#38bdf8" stroke-width="4" class="wire-flow"/>`
-            : `<line x1="510" y1="220" x2="562" y2="220" stroke="#38bdf8" stroke-width="4" class="wire-flow"/>`;
-          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#38bdf8"/>
-            <text x="${w / 2}" y="${mob ? 34 : 132}" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">استلام الطلب</text>
-            <text x="${w / 2}" y="${mob ? 62 : 168}" text-anchor="middle" fill="#7dd3fc" font-family="IBM Plex Mono, monospace" font-size="12">GET /results?q=${topic.enTag}</text>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/>
-            <text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">بانتظار الاستعلام</text>`;
-          const p = svgPkt(152, 32, '#0284c7', '#7dd3fc', `GET /results?q=${topic.enTag}`, 'IBM Plex Mono, monospace', 11, false);
-          animateTranslate(p, mob ? 210 : 570, mob ? 142 : 220, mob ? 210 : 500, mob ? 172 : 220, 1000, 100);
-
+          layerTunnel.innerHTML += mob ? `<line x1="210" y1="138" x2="210" y2="175" stroke="#38bdf8" stroke-width="4" class="wire-flow"/>` : `<line x1="510" y1="220" x2="562" y2="220" stroke="#38bdf8" stroke-width="4" class="wire-flow"/>`;
+          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#38bdf8"/><text x="${w / 2}" y="${mob ? 34 : 132}" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">استلام الطلب</text><text x="${w / 2}" y="${mob ? 62 : 168}" text-anchor="middle" fill="#7dd3fc" font-family="IBM Plex Mono, monospace" font-size="12">GET /results?q=${topic.enTag}</text>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">بانتظار الاستعلام</text>`;
+          const p = svgPkt(156, 28, '#0284c7', '#7dd3fc', `GET /results?q=${topic.enTag}`, 'IBM Plex Mono, monospace', 11, false);
+          sendInGap(p, 220, 562, 510, 146, 156, 100);
         } else if (idx === 2) {
           drawFeSearch(true, false);
           beVp.innerHTML = mob
             ? `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#fbbf24"/>
-               <g id="bs1" opacity="0.25"><rect x="250" y="10" width="112" height="66" rx="7" fill="#1e293b" stroke="#38bdf8"/><text x="306" y="48" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">1. استلام</text></g>
-               <g id="bs2" opacity="0.25"><rect x="130" y="10" width="112" height="66" rx="7" fill="#291d09" stroke="#fbbf24"/><text x="186" y="48" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">2. تنظيف ✔</text></g>
-               <g id="bs3" opacity="0.25"><rect x="10" y="10" width="112" height="66" rx="7" fill="#052e16" stroke="#22c55e"/><text x="66" y="48" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">3. استعلام ✔</text></g>`
+               <g id="bs1" opacity="0.25"><rect x="250" y="10" width="112" height="65" rx="7" fill="#1e293b" stroke="#38bdf8"/><text x="306" y="47" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">1. استلام</text></g>
+               <g id="bs2" opacity="0.25"><rect x="130" y="10" width="112" height="65" rx="7" fill="#291d09" stroke="#fbbf24"/><text x="186" y="47" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">2. تنظيف ✔</text></g>
+               <g id="bs3" opacity="0.25"><rect x="10" y="10" width="112" height="65" rx="7" fill="#052e16" stroke="#22c55e"/><text x="66" y="47" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">3. استعلام ✔</text></g>`
             : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#fbbf24"/>
                <g id="bs1" opacity="0.22"><rect x="14" y="26" width="168" height="72" rx="8" fill="#1e293b" stroke="#38bdf8"/><text x="98" y="56" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">1. استلام المدخل</text><text x="98" y="80" text-anchor="middle" fill="#38bdf8" font-family="IBM Plex Mono, monospace" font-size="12">"${topic.enTag}"</text></g>
                <g id="bs2" opacity="0.22"><rect x="14" y="118" width="168" height="78" rx="8" fill="#291d09" stroke="#fbbf24"/><text x="98" y="150" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">2. تنظيف وتحقق</text><text x="98" y="176" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="12">حماية وأمان ✔</text></g>
                <g id="bs3" opacity="0.22"><rect x="14" y="216" width="168" height="78" rx="8" fill="#052e16" stroke="#22c55e"/><text x="98" y="248" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">3. تحديد الاستعلام</text><text x="98" y="274" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="12">جاهز للقاعدة ✔</text></g>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/>
-            <text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">بانتظار الاستعلام</text>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">بانتظار الاستعلام</text>`;
           schedule(() => $('bs1')?.setAttribute('opacity', '1'), 180);
           schedule(() => $('bs2')?.setAttribute('opacity', '1'), 850);
           schedule(() => $('bs3')?.setAttribute('opacity', '1'), 1550);
-
         } else if (idx === 3) {
           drawFeSearch(true, false);
-          layerTunnel.innerHTML += mob
-            ? `<line x1="210" y1="306" x2="210" y2="340" stroke="#a78bfa" stroke-width="4" class="wire-flow"/>`
-            : `<line x1="238" y1="220" x2="290" y2="220" stroke="#a78bfa" stroke-width="4" class="wire-flow"/>`;
-          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#fbbf24"/>
-            <text x="${w / 2}" y="${mob ? 32 : 120}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="800">استعلام بحث وفلترة</text>
-            <text x="${w / 2}" y="${mob ? 62 : 162}" text-anchor="middle" fill="#c4b5fd" font-family="IBM Plex Mono, monospace" font-size="12">WHERE tag='${topic.enTag}'</text>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#a78bfa"/>
-            <text x="${w / 2}" y="${mob ? 32 : 106}" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🔍 فحص الجداول</text>
-            <text x="${w / 2}" y="${mob ? 62 : 156}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">تطابق: سجل #02 ، سجل #03 ✔</text>`;
-          const p = svgPkt(126, 32, '#4c1d95', '#c4b5fd', '🔍 استعلام SQL', 'Cairo, sans-serif', 12.5);
-          animateTranslate(p, mob ? 210 : 298, mob ? 308 : 220, mob ? 210 : 228, mob ? 338 : 220, 1000, 100);
-
+          layerTunnel.innerHTML += mob ? `<line x1="210" y1="305" x2="210" y2="342" stroke="#a78bfa" stroke-width="4" class="wire-flow"/>` : `<line x1="238" y1="220" x2="290" y2="220" stroke="#a78bfa" stroke-width="4" class="wire-flow"/>`;
+          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#fbbf24"/><text x="${w / 2}" y="${mob ? 32 : 120}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="800">استعلام بحث وفلترة</text><text x="${w / 2}" y="${mob ? 62 : 162}" text-anchor="middle" fill="#c4b5fd" font-family="IBM Plex Mono, monospace" font-size="12">WHERE tag='${topic.enTag}'</text>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#a78bfa"/><text x="${w / 2}" y="${mob ? 32 : 106}" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🔍 فحص الجداول</text><text x="${w / 2}" y="${mob ? 62 : 156}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">تطابق: سجل #02 ، سجل #03 ✔</text>`;
+          const p = svgPkt(126, 28, '#4c1d95', '#c4b5fd', '🔍 استعلام SQL', 'Cairo, sans-serif', 12);
+          sendInGap(p, 220, 290, 238, 312, 323, 100);
         } else if (idx === 4) {
           drawFeSearch(true, false);
-          layerTunnel.innerHTML += mob
-            ? `<line x1="210" y1="306" x2="210" y2="340" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`
-            : `<line x1="238" y1="220" x2="290" y2="220" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/>
-            <text x="${w / 2}" y="${mob ? 30 : 88}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">نتائج خام (Raw Rows)</text>
-            <text x="${w / 2}" y="${mob ? 60 : 140}" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13">• ${topic.cards[0].title}</text>
-            ${mob ? '' : `<text x="${w / 2}" y="176" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13">• ${topic.cards[1].title}</text>`}`;
-          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#fbbf24"/>
-            <text x="${w / 2}" y="${mob ? 34 : 132}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">استلام السجلات الخام</text>
-            <text x="${w / 2}" y="${mob ? 62 : 168}" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13">تم استلام سجلين ✔</text>`;
-          const p = svgPkt(122, 32, '#065f46', '#34d399', '📦 سجلات خام', 'Cairo, sans-serif', 12.5);
-          animateTranslate(p, mob ? 210 : 228, mob ? 338 : 220, mob ? 210 : 298, mob ? 308 : 220, 1000, 100);
-
+          layerTunnel.innerHTML += mob ? `<line x1="210" y1="305" x2="210" y2="342" stroke="#22c55e" stroke-width="4" class="wire-flow"/>` : `<line x1="238" y1="220" x2="290" y2="220" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/><text x="${w / 2}" y="${mob ? 30 : 88}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">نتائج خام (Raw Rows)</text><text x="${w / 2}" y="${mob ? 60 : 140}" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13">• ${topic.cards[0].title}</text>${mob ? '' : `<text x="${w / 2}" y="176" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="13">• ${topic.cards[1].title}</text>`}`;
+          beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#fbbf24"/><text x="${w / 2}" y="${mob ? 34 : 132}" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">استلام السجلات الخام</text><text x="${w / 2}" y="${mob ? 62 : 168}" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13">تم استلام سجلين ✔</text>`;
+          const p = svgPkt(122, 28, '#065f46', '#34d399', '📦 سجلات خام', 'Cairo, sans-serif', 12);
+          sendInGap(p, 220, 238, 290, 336, 323, 100);
         } else if (idx === 5) {
           drawFeSearch(true, false);
-          layerTunnel.innerHTML += mob
-            ? `<line x1="210" y1="140" x2="210" y2="174" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`
-            : `<line x1="510" y1="220" x2="562" y2="220" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`;
-          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/>
-            <text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">أنهت مهمتها ✔</text>`;
+          layerTunnel.innerHTML += mob ? `<line x1="210" y1="138" x2="210" y2="175" stroke="#22c55e" stroke-width="4" class="wire-flow"/>` : `<line x1="510" y1="220" x2="562" y2="220" stroke="#22c55e" stroke-width="4" class="wire-flow"/>`;
+          dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#1e293b"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#64748b" font-family="Cairo, sans-serif" font-size="13.5">أنهت مهمتها ✔</text>`;
           beVp.innerHTML = mob
-            ? `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/>
-               <text x="${w / 2}" y="28" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">ترتيب البيانات وتغليف JSON</text>
-               <text x="${w / 2}" y="60" text-anchor="middle" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">{ "status": 200, "count": 2, "items": [...] }</text>`
-            : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#22c55e"/>
-               <text x="${w / 2}" y="38" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">تشكيل رد JSON</text>
-               <rect x="14" y="64" width="168" height="164" rx="9" fill="#052e16" stroke="#22c55e"/>
-               <text x="26" y="96" fill="#4ade80" font-family="IBM Plex Mono, monospace" font-size="12.5">{</text>
-               <text x="34" y="122" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"status": 200,</text>
-               <text x="34" y="148" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"q": "${topic.enTag}",</text>
-               <text x="34" y="174" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"count": 2,</text>
-               <text x="34" y="200" fill="#fbbf24" font-family="IBM Plex Mono, monospace" font-size="12">"items": [...]</text>
-               <text x="26" y="220" fill="#4ade80" font-family="IBM Plex Mono, monospace" font-size="12.5">}</text>
-               <text x="${w / 2}" y="274" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">إرسال 200 OK ➔</text>`;
-          const p = svgPkt(126, 32, '#15803d', '#86efac', '200 OK • JSON', 'IBM Plex Mono, monospace', 11.5, false);
-          animateTranslate(p, mob ? 210 : 500, mob ? 172 : 220, mob ? 210 : 570, mob ? 142 : 220, 1000, 100);
-
+            ? `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/><text x="${w / 2}" y="28" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">ترتيب البيانات وتغليف JSON</text><text x="${w / 2}" y="60" text-anchor="middle" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">{ "status": 200, "count": 2, "items": [...] }</text>`
+            : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#22c55e"/><text x="${w / 2}" y="38" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">تشكيل رد JSON</text><rect x="14" y="64" width="168" height="164" rx="9" fill="#052e16" stroke="#22c55e"/><text x="26" y="96" fill="#4ade80" font-family="IBM Plex Mono, monospace" font-size="12.5">{</text><text x="34" y="122" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"status": 200,</text><text x="34" y="148" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"q": "${topic.enTag}",</text><text x="34" y="174" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="12">"count": 2,</text><text x="34" y="200" fill="#fbbf24" font-family="IBM Plex Mono, monospace" font-size="12">"items": [...]</text><text x="26" y="220" fill="#4ade80" font-family="IBM Plex Mono, monospace" font-size="12.5">}</text><text x="${w / 2}" y="274" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">إرسال 200 OK ➔</text>`;
+          const p = svgPkt(126, 28, '#15803d', '#86efac', '200 OK • JSON', 'IBM Plex Mono, monospace', 11.5, false);
+          sendInGap(p, 220, 510, 562, 168, 156, 100);
         } else if (idx === 6) {
-          layerTunnel.innerHTML += mob
-            ? `<line x1="210" y1="140" x2="210" y2="174" stroke="#22c55e" stroke-width="3"/><line x1="210" y1="306" x2="210" y2="340" stroke="#22c55e" stroke-width="3"/>`
-            : `<line x1="510" y1="220" x2="562" y2="220" stroke="#22c55e" stroke-width="3"/><line x1="238" y1="220" x2="290" y2="220" stroke="#22c55e" stroke-width="3"/>`;
+          layerTunnel.innerHTML += mob ? `<line x1="210" y1="138" x2="210" y2="175" stroke="#22c55e" stroke-width="3"/><line x1="210" y1="305" x2="210" y2="342" stroke="#22c55e" stroke-width="3"/>` : `<line x1="510" y1="220" x2="562" y2="220" stroke="#22c55e" stroke-width="3"/><line x1="238" y1="220" x2="290" y2="220" stroke="#22c55e" stroke-width="3"/>`;
           dbVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800">✔ استرجاع سليم</text>`;
           beVp.innerHTML = `<rect width="${w}" height="${h}" rx="9" fill="#0b1120" stroke="#22c55e"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800">✔ رد JSON مُسلّم</text>`;
           feVp.innerHTML = mob
-            ? `<rect width="${w}" height="${h}" rx="8" fill="#0b1120" stroke="#22c55e" stroke-width="1.5"/>
-               <text x="186" y="18" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">✔ نتائج «${topic.label}» (انتهى التحميل)</text>
+            ? `<rect width="${w}" height="${h}" rx="8" fill="#0b1120" stroke="#22c55e" stroke-width="1.5"/><text x="186" y="18" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">✔ نتائج «${topic.label}»</text>
                <g id="rc1" opacity="0.2"><rect x="190" y="26" width="172" height="52" rx="7" fill="#16223b" stroke="#38bdf8"/><text x="276" y="48" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="12" font-weight="800">${topic.cards[0].title}</text><text x="276" y="68" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="10.5">${topic.cards[0].meta}</text></g>
                <g id="rc2" opacity="0.2"><rect x="10" y="26" width="172" height="52" rx="7" fill="#16223b" stroke="#38bdf8"/><text x="96" y="48" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="12" font-weight="800">${topic.cards[1].title}</text><text x="96" y="68" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="10.5">${topic.cards[1].meta}</text></g>`
-            : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#22c55e" stroke-width="1.5"/>
-               <rect x="10" y="12" width="176" height="28" rx="6" fill="#052e16"/>
-               <text x="${w / 2}" y="31" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="800">✔ نتائج «${topic.label}» (2)</text>
+            : `<rect width="${w}" height="${h}" rx="10" fill="#0b1120" stroke="#22c55e" stroke-width="1.5"/><rect x="10" y="12" width="176" height="28" rx="6" fill="#052e16"/><text x="${w / 2}" y="31" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="800">✔ نتائج «${topic.label}» (2)</text>
                <g id="rc1" opacity="0.2"><rect x="10" y="54" width="176" height="94" rx="9" fill="#16223b" stroke="#38bdf8"/><text x="${w / 2}" y="86" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">${topic.cards[0].title}</text><text x="${w / 2}" y="112" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="11">${topic.cards[0].meta}</text><rect x="58" y="122" width="80" height="18" rx="5" fill="#0284c7"/><text x="${w / 2}" y="135" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">فتح</text></g>
                <g id="rc2" opacity="0.2"><rect x="10" y="162" width="176" height="94" rx="9" fill="#16223b" stroke="#38bdf8"/><text x="${w / 2}" y="194" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="12.5" font-weight="800">${topic.cards[1].title}</text><text x="${w / 2}" y="220" text-anchor="middle" direction="rtl" fill="#94a3b8" font-family="Cairo, sans-serif" font-size="11">${topic.cards[1].meta}</text><rect x="58" y="230" width="80" height="18" rx="5" fill="#0284c7"/><text x="${w / 2}" y="243" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="10.5" font-weight="700">فتح</text></g>
                <text x="${w / 2}" y="294" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="800">تم إغلاق التحميل ✔</text>`;
           schedule(() => $('rc1')?.setAttribute('opacity', '1'), 220);
           schedule(() => $('rc2')?.setAttribute('opacity', '1'), 680);
+        }
+      }
+
+      /* =========================================================
+         8. LESSON 3 SVG (STRICTLY SCOPED — ZERO PACKET OVERLAP)
+      ========================================================= */
+      function renderNetSecScene(idx) {
+        const mob = isMobile();
+
+        /* --- SCENE 0: DEFINITION OF THE 3 PROTECTION LAYERS BEFORE MOTION --- */
+        if (idx === 0) {
+          if (!mob) {
+            tlsSvg.setAttribute('viewBox', '0 0 800 440');
+            const cards = [
+              { x: 540, icon: '🧱', title: 'جدار الحماية', sub: 'Firewall', desc1: 'فحص وتصفية حركة المرور', desc2: 'ومنع الاتصال غير المصرح به', color: '#f59e0b', bg: '#291d09' },
+              { x: 282, icon: '🔒', title: 'الشبكة الافتراضية الخاصة', sub: 'VPN', desc1: 'إنشاء نفق آمن', desc2: 'وتشفير الاتصال بين الأطراف', color: '#38bdf8', bg: '#0f2537' },
+              { x: 24,  icon: '🛡️', title: 'المنطقة المعزولة', sub: 'DMZ', desc1: 'عزل وفصل الخوادم', desc2: 'المواجهة للجمهور عن الداخلية', color: '#22c55e', bg: '#052e16' }
+            ];
+            layerTunnel.innerHTML = `<text x="400" y="38" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="17" font-weight="900">طبقات الحماية الثلاث ودور كل طبقة (قبل بدء الحركة)</text>` +
+              cards.map(c => `<g transform="translate(${c.x}, 60)">
+                <rect width="236" height="348" rx="18" fill="#0f172a" stroke="${c.color}" stroke-width="2.2"/>
+                <rect x="18" y="22" width="200" height="72" rx="12" fill="${c.bg}" stroke="${c.color}" stroke-opacity="0.6"/>
+                <text x="118" y="68" text-anchor="middle" font-size="36">${c.icon}</text>
+                <text x="118" y="136" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="16" font-weight="900">${c.title}</text>
+                <text x="118" y="164" text-anchor="middle" fill="${c.color}" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">${c.sub}</text>
+                <rect x="16" y="192" width="204" height="126" rx="12" fill="#16223b"/>
+                <text x="118" y="242" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="14" font-weight="700">${c.desc1}</text>
+                <text x="118" y="274" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">${c.desc2}</text>
+              </g>`).join('');
+          } else {
+            tlsSvg.setAttribute('viewBox', '0 0 420 480');
+            const cards = [
+              { y: 44,  icon: '🧱', title: 'جدار الحماية (Firewall)', d1: 'فحص وتصفية حركة المرور', d2: 'ومنع الاتصال غير المصرح به', color: '#f59e0b', bg: '#291d09' },
+              { y: 188, icon: '🔒', title: 'الشبكة الافتراضية الخاصة (VPN)', d1: 'إنشاء نفق آمن وتشفير', d2: 'الاتصال بين الأطراف', color: '#38bdf8', bg: '#0f2537' },
+              { y: 332, icon: '🛡️', title: 'المنطقة المعزولة (DMZ)', d1: 'عزل وفصل الخوادم المواجهة', d2: 'للجمهور عن الشبكة الداخلية', color: '#22c55e', bg: '#052e16' }
+            ];
+            layerTunnel.innerHTML = `<text x="210" y="28" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15" font-weight="900">تعريف طبقات الحماية الثلاث:</text>` +
+              cards.map(c => `<g transform="translate(14, ${c.y})">
+                <rect width="392" height="130" rx="14" fill="#0f172a" stroke="${c.color}" stroke-width="2.2"/>
+                <rect x="312" y="16" width="66" height="98" rx="12" fill="${c.bg}" stroke="${c.color}" stroke-opacity="0.6"/>
+                <text x="345" y="75" text-anchor="middle" font-size="32">${c.icon}</text>
+                <text x="156" y="42" text-anchor="middle" direction="rtl" fill="${c.color}" font-family="Cairo, sans-serif" font-size="14" font-weight="900">${c.title}</text>
+                <text x="156" y="74" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="13" font-weight="700">${c.d1}</text>
+                <text x="156" y="100" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="13" font-weight="700">${c.d2}</text>
+              </g>`).join('');
+          }
+          return;
+        }
+
+        /* --- SCENES 1 TO 4: DEFENSE IN DEPTH (4 STEPPED LAYERS + CLEAN BOTTOM STAGE) --- */
+        if (idx >= 1 && idx <= 4) {
+          const layers = [
+            { num: '1', ar: 'مدخل الشبكة', action: 'جدار الحماية', icon: '🧱', color: '#f59e0b' },
+            { num: '2', ar: 'مسار الاتصال', action: 'نفق VPN', icon: '🔒', color: '#38bdf8' },
+            { num: '3', ar: 'وضع الخوادم', action: 'منطقة DMZ', icon: '🛡️', color: '#22c55e' },
+            { num: '4', ar: 'الأجهزة الطرفية', action: 'مضاد فيروسات + تحديث', icon: '💻', color: '#a78bfa' }
+          ];
+          const activeStep = idx - 1; // 0..3
+
+          let html = '';
+          if (!mob) {
+            tlsSvg.setAttribute('viewBox', '0 0 800 440');
+            const xs = [598, 404, 210, 16];
+            for (let i = 0; i < 3; i++) {
+              html += `<line x1="${xs[i + 1] + 186}" y1="78" x2="${xs[i]}" y2="78" stroke="var(--svg-wire-idle)" stroke-width="3" stroke-dasharray="5 5"/>`;
+            }
+            layers.forEach((l, i) => {
+              const isCur = i === activeStep, isDone = i < activeStep;
+              const op = isCur ? 1 : isDone ? 0.85 : 0.4;
+              html += `<g transform="translate(${xs[i]}, 14)" opacity="${op}">
+                <rect width="186" height="128" rx="14" fill="#0f172a" stroke="${l.color}" stroke-width="${isCur ? 2.8 : 1.3}"/>
+                <text x="93" y="38" text-anchor="middle" font-size="24">${l.icon}</text>
+                <text x="93" y="68" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="900">${l.num}. ${l.ar}</text>
+                <rect x="12" y="84" width="162" height="28" rx="8" fill="#16223b"/>
+                <text x="93" y="103" text-anchor="middle" direction="rtl" fill="${l.color}" font-family="Cairo, sans-serif" font-size="12" font-weight="800">${isDone ? '✔ ' : ''}${l.action}</text>
+              </g>`;
+            });
+            html += `<g transform="translate(16, 160)"><rect width="768" height="262" rx="16" fill="#0b1120" stroke="${layers[activeStep].color}" stroke-width="1.8"/><g id="nsDetail"></g></g>`;
+          } else {
+            tlsSvg.setAttribute('viewBox', '0 0 420 480');
+            const pos = [{ x: 216, y: 8 }, { x: 14, y: 8 }, { x: 216, y: 86 }, { x: 14, y: 86 }];
+            layers.forEach((l, i) => {
+              const isCur = i === activeStep, isDone = i < activeStep;
+              const op = isCur ? 1 : isDone ? 0.85 : 0.42;
+              html += `<g transform="translate(${pos[i].x}, ${pos[i].y})" opacity="${op}">
+                <rect width="190" height="68" rx="11" fill="#0f172a" stroke="${l.color}" stroke-width="${isCur ? 2.5 : 1.2}"/>
+                <text x="95" y="28" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="13.5" font-weight="900">${l.icon} ${l.num}. ${l.ar}</text>
+                <text x="95" y="52" text-anchor="middle" direction="rtl" fill="${l.color}" font-family="Cairo, sans-serif" font-size="12" font-weight="800">${isDone ? '✔ ' : ''}${l.action}</text>
+              </g>`;
+            });
+            html += `<g transform="translate(14, 170)"><rect width="392" height="298" rx="15" fill="#0b1120" stroke="${layers[activeStep].color}" stroke-width="1.8"/><g id="nsDetail"></g></g>`;
+          }
+          layerTunnel.innerHTML = html;
+          const det = $('nsDetail');
+
+          if (idx === 1) {
+            // Layer 1: Network Entrance — Firewall (animations strictly inside clean bottom wire tracks!)
+            if (!mob) {
+              det.innerHTML = `<text x="384" y="34" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="16" font-weight="900">1️⃣ مدخل الشبكة: منع الاتصال غير المصرح به بجدار الحماية</text>
+                <line x1="80" y1="108" x2="688" y2="108" stroke="#22c55e" stroke-width="4" class="wire-flow"/>
+                <rect x="344" y="72" width="80" height="148" rx="12" fill="#291d09" stroke="#f59e0b" stroke-width="2.5"/>
+                <text x="384" y="138" text-anchor="middle" font-size="26">🧱</text>
+                <text x="384" y="168" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="13" font-weight="900">جدار الحماية</text>
+                <line x1="384" y1="186" x2="688" y2="186" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6 6"/>
+                <text x="160" y="92" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800">✔ مرور آمن للشبكة</text>
+                <text x="160" y="192" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="14" font-weight="800">✖ مرفوض وممنوع</text>`;
+              const pOk = svgPkt(130, 32, '#15803d', '#86efac', '✔ اتصال مصرح به', 'Cairo, sans-serif', 12.5);
+              const pBad = svgPkt(142, 32, '#9f1239', '#fb7185', '✖ غير مصرح به', 'Cairo, sans-serif', 12.5);
+              animateTranslate(pOk, 620, 268, 180, 268, 1300, 100);
+              animateTranslate(pBad, 620, 346, 488, 346, 1000, 250);
+            } else {
+              det.innerHTML = `<text x="196" y="34" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">1️⃣ مدخل الشبكة: جدار الحماية</text>
+                <rect x="24" y="128" width="344" height="44" rx="10" fill="#291d09" stroke="#f59e0b" stroke-width="2"/>
+                <text x="196" y="156" text-anchor="middle" direction="rtl" fill="#fbbf24" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🧱 بوابة الفحص والتصفية (Firewall)</text>
+                <line x1="115" y1="60" x2="115" y2="258" stroke="#22c55e" stroke-width="4" class="wire-flow"/>
+                <line x1="285" y1="60" x2="285" y2="128" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6 5"/>
+                <text x="115" y="280" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">✔ مرور مصرح به</text>
+                <text x="285" y="218" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">✖ مرفوض</text>`;
+              const pOk = svgPkt(118, 30, '#15803d', '#86efac', '✔ مصرح به', 'Cairo, sans-serif', 12);
+              const pBad = svgPkt(122, 30, '#9f1239', '#fb7185', '✖ غير مصرح', 'Cairo, sans-serif', 12);
+              animateTranslate(pOk, 129, 250, 129, 412, 1250, 100);
+              animateTranslate(pBad, 299, 250, 299, 282, 850, 200);
+            }
+
+          } else if (idx === 2) {
+            // Layer 2: Communication Path — VPN Encrypted Tunnel
+            if (!mob) {
+              det.innerHTML = `<text x="384" y="34" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="16" font-weight="900">2️⃣ مسار الاتصال: تشفير الاتصال بالشبكة الافتراضية الخاصة (VPN)</text>
+                <rect x="44" y="96" width="144" height="90" rx="12" fill="#16223b" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="116" y="138" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="800">الطرف المستقبل</text>
+                <text x="116" y="164" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="12.5">شبكة الشركة</text>
+                <rect x="580" y="96" width="144" height="90" rx="12" fill="#16223b" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="652" y="138" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="800">الطرف المرسل</text>
+                <text x="652" y="164" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="12.5">جهاز عن بُعد</text>
+                <rect x="192" y="110" width="384" height="62" rx="31" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
+                <line x1="200" y1="141" x2="568" y2="141" stroke="#4ade80" stroke-width="4" class="wire-flow-fast"/>
+                <text x="384" y="216" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">🔒 نفق VPN مشفر وآمن يحمي البيانات أثناء العبور</text>`;
+              const p = svgPkt(136, 32, '#065f46', '#34d399', '🔒 بيانات مشفرة', 'Cairo, sans-serif', 12.5);
+              animateTranslate(p, 540, 301, 260, 301, 1300, 120);
+            } else {
+              det.innerHTML = `<text x="196" y="34" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">2️⃣ مسار الاتصال: تشفير عبر نفق VPN</text>
+                <rect x="36" y="54" width="320" height="46" rx="10" fill="#16223b" stroke="#38bdf8"/>
+                <text x="196" y="83" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="800">الطرف المرسل (جهاز عن بُعد)</text>
+                <rect x="150" y="106" width="92" height="114" rx="24" fill="var(--svg-tunnel-fill)" stroke="#22c55e" stroke-width="2.5"/>
+                <line x1="196" y1="110" x2="196" y2="216" stroke="#4ade80" stroke-width="4" class="wire-flow-fast"/>
+                <rect x="36" y="226" width="320" height="48" rx="10" fill="#16223b" stroke="#22c55e"/>
+                <text x="196" y="256" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14" font-weight="800">✔ الطرف المستقبل (نفق مشفر 🔒)</text>`;
+              const p = svgPkt(132, 30, '#065f46', '#34d399', '🔒 اتصال مشفر', 'Cairo, sans-serif', 12);
+              animateTranslate(p, 210, 294, 210, 368, 1200, 120);
+            }
+
+          } else if (idx === 3) {
+            // Layer 3: Server Placement — DMZ isolating public servers from internal network
+            if (!mob) {
+              det.innerHTML = `<text x="384" y="34" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="16" font-weight="900">3️⃣ وضع الخوادم: فصل خوادم الجمهور في المنطقة المعزولة (DMZ)</text>
+                <rect x="556" y="72" width="184" height="148" rx="12" fill="#16223b" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="648" y="128" text-anchor="middle" font-size="28">👥</text>
+                <text x="648" y="164" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">الجمهور / الإنترنت</text>
+                <text x="648" y="192" text-anchor="middle" direction="rtl" fill="#38bdf8" font-family="Cairo, sans-serif" font-size="12.5">يتصل بالخوادم العامة</text>
+
+                <rect x="292" y="72" width="212" height="148" rx="12" fill="#291d09" stroke="#22c55e" stroke-width="2.2"/>
+                <text x="398" y="114" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="15" font-weight="900">🛡️ المنطقة المعزولة DMZ</text>
+                <text x="398" y="148" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="13.5" font-weight="700">خوادم مواجهة للجمهور</text>
+                <text x="398" y="182" text-anchor="middle" direction="rtl" fill="#cbd5e1" font-family="Cairo, sans-serif" font-size="12.5">معزولة تماماً عن الداخل</text>
+
+                <line x1="262" y1="68" x2="262" y2="226" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6 4"/>
+                <rect x="28" y="72" width="204" height="148" rx="12" fill="#052e16" stroke="#60a5fa" stroke-width="2"/>
+                <text x="130" y="128" text-anchor="middle" font-size="28">🗄️</text>
+                <text x="130" y="164" text-anchor="middle" direction="rtl" fill="#60a5fa" font-family="Cairo, sans-serif" font-size="15" font-weight="900">الشبكة الداخلية</text>
+                <text x="130" y="192" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="12.5">محمية ومفصولة ✔</text>
+                <line x1="504" y1="146" x2="556" y2="146" stroke="#38bdf8" stroke-width="3.5" class="wire-flow"/>`;
+            } else {
+              det.innerHTML = `<text x="196" y="34" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">3️⃣ وضع الخوادم: المنطقة المعزولة DMZ</text>
+                <rect x="24" y="52" width="344" height="58" rx="10" fill="#16223b" stroke="#38bdf8"/>
+                <text x="196" y="86" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14" font-weight="800">👥 الجمهور ➔ يصل لخوادم DMZ فقط</text>
+                <rect x="24" y="122" width="344" height="68" rx="10" fill="#291d09" stroke="#22c55e" stroke-width="2"/>
+                <text x="196" y="152" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">🛡️ المنطقة المعزولة (DMZ)</text>
+                <text x="196" y="176" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="12.5">خوادم الجمهور مفصولة عن الشبكة الداخلية</text>
+                <line x1="40" y1="204" x2="352" y2="204" stroke="#f43f5e" stroke-width="3.5" stroke-dasharray="6 4"/>
+                <rect x="24" y="218" width="344" height="62" rx="10" fill="#052e16" stroke="#60a5fa" stroke-width="2"/>
+                <text x="196" y="255" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="14" font-weight="900">🗄️ الشبكة الداخلية محمية ومعزولة ✔</text>`;
+            }
+
+          } else if (idx === 4) {
+            // Layer 4: Endpoints — Antivirus + OS Updates
+            if (!mob) {
+              det.innerHTML = `<text x="384" y="34" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="16" font-weight="900">4️⃣ الأجهزة الطرفية: مكافحة الفيروسات وتحديث نظام التشغيل</text>
+                <rect x="44" y="64" width="330" height="156" rx="14" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+                <text x="209" y="114" text-anchor="middle" font-size="30">🛡️</text>
+                <text x="209" y="152" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15.5" font-weight="900">1. تثبيت مكافحة الفيروسات</text>
+                <text x="209" y="186" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">فحص مستمر ومنع البرمجيات الضارة ✔</text>
+                <rect x="394" y="64" width="330" height="156" rx="14" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+                <text x="559" y="114" text-anchor="middle" font-size="30">🔄</text>
+                <text x="559" y="152" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15.5" font-weight="900">2. تحديث نظام التشغيل</text>
+                <text x="559" y="186" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">إغلاق الثغرات الأمنية أولاً بأول ✔</text>`;
+            } else {
+              det.innerHTML = `<text x="196" y="34" text-anchor="middle" direction="rtl" fill="#c4b5fd" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">4️⃣ حماية الأجهزة الطرفية:</text>
+                <rect x="20" y="56" width="352" height="98" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2"/>
+                <text x="196" y="96" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15" font-weight="900">🛡️ 1. تثبيت برنامج مكافحة الفيروسات</text>
+                <text x="196" y="130" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13" font-weight="700">حماية الجهاز من الملفات والبرمجيات الضارة ✔</text>
+                <rect x="20" y="170" width="352" height="98" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+                <text x="196" y="210" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="15" font-weight="900">🔄 2. الحفاظ على تحديث نظام التشغيل</text>
+                <text x="196" y="244" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13" font-weight="700">تحديث مستمر لإغلاق الثغرات الأمنية ✔</text>`;
+            }
+          }
+          return;
+        }
+
+        /* --- SCENE 5: TRADITIONAL SECURITY vs ZERO TRUST --- */
+        if (idx === 5) {
+          if (!mob) {
+            tlsSvg.setAttribute('viewBox', '0 0 800 440');
+            layerTunnel.innerHTML = `
+              <text x="400" y="34" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="17" font-weight="900">مقارنة: الأمان التقليدي مقابل الثقة المعدومة (Zero Trust)</text>
+
+              <!-- Right Side: Traditional Security -->
+              <g transform="translate(412, 54)">
+                <rect width="368" height="366" rx="18" fill="#2a121b" fill-opacity="0.55" stroke="#f43f5e" stroke-width="2.2"/>
+                <text x="184" y="40" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="16" font-weight="900">🏢 الأمان / الثقة التقليدية</text>
+                <rect x="24" y="64" width="320" height="58" rx="10" fill="#16223b" stroke="#fbbf24"/>
+                <text x="184" y="99" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="14" font-weight="800">💻 جهاز موجود على نفس الشبكة</text>
+                <line x1="184" y1="122" x2="184" y2="210" stroke="#f43f5e" stroke-width="4" class="wire-flow"/>
+                <rect x="54" y="148" width="260" height="34" rx="8" fill="#881337"/>
+                <text x="184" y="170" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13" font-weight="800">صلاحية تلقائية دون تحقق! ⚠️</text>
+                <rect x="24" y="210" width="320" height="128" rx="12" fill="#0f172a" stroke="#f43f5e"/>
+                <text x="184" y="256" text-anchor="middle" direction="rtl" fill="#fda4af" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">وصول مفتوح لكافة البيانات</text>
+                <text x="184" y="290" text-anchor="middle" direction="rtl" fill="#fda4af" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">والأنظمة الحساسة ❌</text>
+              </g>
+
+              <!-- Left Side: Zero Trust -->
+              <g transform="translate(20, 54)">
+                <rect width="368" height="366" rx="18" fill="#052e16" fill-opacity="0.55" stroke="#22c55e" stroke-width="2.2"/>
+                <text x="184" y="40" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="16" font-weight="900">🔐 الثقة المعدومة (Zero Trust)</text>
+                <rect x="24" y="64" width="320" height="58" rx="10" fill="#16223b" stroke="#38bdf8"/>
+                <text x="184" y="99" text-anchor="middle" direction="rtl" fill="#e2e8f0" font-family="Cairo, sans-serif" font-size="14" font-weight="800">💻 جهاز/طلب داخل الشبكة</text>
+                <line x1="184" y1="122" x2="184" y2="210" stroke="#22c55e" stroke-width="4" class="wire-flow"/>
+                <rect x="34" y="146" width="300" height="38" rx="9" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+                <text x="184" y="170" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🔍 تحقق مستمر + صلاحيات محدودة</text>
+                <rect x="24" y="210" width="320" height="128" rx="12" fill="#0f172a" stroke="#22c55e"/>
+                <text x="184" y="256" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="14.5" font-weight="800">لا ثقة افتراضية داخل الشبكة</text>
+                <text x="184" y="290" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">وصول آمن للمورد المسموح فقط ✔</text>
+              </g>`;
+          } else {
+            tlsSvg.setAttribute('viewBox', '0 0 420 480');
+            layerTunnel.innerHTML = `
+              <text x="210" y="26" text-anchor="middle" direction="rtl" fill="#f1f5f9" font-family="Cairo, sans-serif" font-size="14.5" font-weight="900">الأمان التقليدي مقابل الثقة المعدومة</text>
+
+              <g transform="translate(14, 42)">
+                <rect width="392" height="196" rx="15" fill="#2a121b" fill-opacity="0.7" stroke="#f43f5e" stroke-width="2.2"/>
+                <text x="196" y="34" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="15.5" font-weight="900">🏢 الأمان / الثقة التقليدية</text>
+                <rect x="20" y="50" width="352" height="44" rx="9" fill="#16223b" stroke="#fbbf24"/>
+                <text x="196" y="77" text-anchor="middle" direction="rtl" fill="#fde68a" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">💻 جهاز داخل نفس الشبكة ➔ ثقة تلقائية ⚠️</text>
+                <rect x="20" y="108" width="352" height="70" rx="10" fill="#0f172a" stroke="#f43f5e"/>
+                <text x="196" y="140" text-anchor="middle" direction="rtl" fill="#fda4af" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">يُمنح تلقائياً صلاحية الوصول لكافة</text>
+                <text x="196" y="164" text-anchor="middle" direction="rtl" fill="#fb7185" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">البيانات والأنظمة الحساسة ❌</text>
+              </g>
+
+              <g transform="translate(14, 256)">
+                <rect width="392" height="212" rx="15" fill="#052e16" fill-opacity="0.7" stroke="#22c55e" stroke-width="2.2"/>
+                <text x="196" y="34" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="15.5" font-weight="900">🔐 الثقة المعدومة (Zero Trust)</text>
+                <rect x="20" y="50" width="352" height="46" rx="9" fill="#065f46" stroke="#34d399"/>
+                <text x="196" y="78" text-anchor="middle" direction="rtl" fill="#fff" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">🔍 لا ثقة افتراضية لمجرد التواجد بالشبكة</text>
+                <rect x="20" y="110" width="352" height="84" rx="10" fill="#0f172a" stroke="#22c55e"/>
+                <text x="196" y="144" text-anchor="middle" direction="rtl" fill="#86efac" font-family="Cairo, sans-serif" font-size="13.5" font-weight="800">كل طلب أو جهاز يخضع للتحقق المستمر</text>
+                <text x="196" y="172" text-anchor="middle" direction="rtl" fill="#4ade80" font-family="Cairo, sans-serif" font-size="13.5" font-weight="900">والصلاحيات المحدودة قبل الوصول لأي مورد ✔</text>
+              </g>`;
+          }
         }
       }
 
@@ -1743,11 +1870,12 @@
         nodeDatabase.innerHTML = ''; nodeBrowser.innerHTML = ''; nodeServer.innerHTML = '';
         nodeBrowser.removeAttribute('opacity'); nodeServer.removeAttribute('opacity'); nodeDatabase.removeAttribute('opacity');
         if (state.activeLessonId === 'frontend-backend-db') renderThreeTierScene(idx);
+        else if (state.activeLessonId === 'network-security') renderNetSecScene(idx);
         else renderHttpsTlsScene(idx);
       }
 
       /* =========================================================
-         8. LESSON ORCHESTRATION, AUTOPLAY, SWIPE & KEYS
+         9. LESSON ORCHESTRATION, AUTOPLAY, SWIPE & KEYS
       ========================================================= */
       function goToStep(idx) {
         const steps = getActiveSteps(), prog = getLessonProgress();
@@ -1842,7 +1970,6 @@
       if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onMediaChange);
       else mobileQuery.addListener(onMediaChange);
 
-      // Touch swipe on stage
       let tx = 0, ty = 0;
       svgTouchZone.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
       svgTouchZone.addEventListener('touchend', (e) => {
@@ -1856,7 +1983,6 @@
         }
       }, { passive: true });
 
-      // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (!explanationModal.hidden) { closeExplanationModal(); return; }
@@ -1878,7 +2004,7 @@
       });
 
       /* =========================================================
-         9. BOOTSTRAP
+         10. BOOTSTRAP
       ========================================================= */
       applyTheme(state.theme || 'dark');
       switchView(state.currentView || 'welcome');
