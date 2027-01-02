@@ -1015,6 +1015,14 @@
       }
       $('themeToggleBtn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
 
+      function ensureHistoryGuard() {
+        try {
+          if (!history.state || history.state.appGuard !== 1) {
+            history.pushState({ appGuard: 1 }, '', '#app');
+          }
+        } catch {}
+      }
+
       function switchView(name) {
         closeExplanationModal(); closeZoomModal(); closeQuizModal();
         stopAutoplay(); clearTimers();
@@ -1026,6 +1034,7 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
         if (name === 'lessons') renderLessonsList();
         if (name === 'lesson') renderLessonView();
+        if (name !== 'welcome') ensureHistoryGuard();
       }
 
       $('brandHomeBtn').addEventListener('click', (e) => { e.preventDefault(); switchView('welcome'); });
@@ -2018,9 +2027,42 @@
         else if (e.code === 'KeyF') { e.preventDefault(); zoomModal.hidden ? openZoomModal() : closeZoomModal(); }
       });
 
+      window.addEventListener('popstate', () => {
+        if (!explanationModal.hidden) {
+          closeExplanationModal();
+          ensureHistoryGuard();
+          return;
+        }
+        if (!zoomModal.hidden) {
+          closeZoomModal();
+          ensureHistoryGuard();
+          return;
+        }
+        if (!quizModal.hidden) {
+          closeQuizModal();
+          ensureHistoryGuard();
+          return;
+        }
+        if (state.currentView === 'lesson') {
+          stopAutoplay();
+          const cur = getLessonProgress().currentStep || 0;
+          if (cur > 0) {
+            goToStep(cur - 1);
+            ensureHistoryGuard();
+          } else {
+            switchView('lessons');
+          }
+          return;
+        }
+        if (state.currentView === 'lessons') {
+          switchView('welcome');
+        }
+      });
+
       /* =========================================================
          10. BOOTSTRAP
       ========================================================= */
+      try { history.replaceState({ appGuard: 0 }, '', '#welcome'); } catch {}
       applyTheme(state.theme || 'dark');
       switchView(state.currentView || 'welcome');
     })();
