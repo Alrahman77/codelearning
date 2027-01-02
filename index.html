@@ -1015,16 +1015,23 @@
       }
       $('themeToggleBtn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
 
-      function ensureHistoryGuard() {
+      function hideAllModalsUI() {
+        explanationModal.hidden = true;
+        quizModal.hidden = true;
+        if (!zoomModal.hidden) {
+          svgTouchZone.appendChild(tlsSvg);
+          zoomModal.hidden = true;
+        }
+      }
+
+      function pushNavState(navObj) {
         try {
-          if (!history.state || history.state.appGuard !== 1) {
-            history.pushState({ appGuard: 1 }, '', '#app');
-          }
+          history.pushState({ ...navObj, hasBase: true }, '');
         } catch {}
       }
 
-      function switchView(name) {
-        closeExplanationModal(); closeZoomModal(); closeQuizModal();
+      function switchView(name, opts = {}) {
+        hideAllModalsUI();
         stopAutoplay(); clearTimers();
         state.currentView = name;
         saveState();
@@ -1032,9 +1039,12 @@
         Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === name));
         $('navLessonsBtn').style.display = name === 'welcome' ? 'none' : 'inline-flex';
         window.scrollTo({ top: 0, behavior: 'instant' });
+        if (!opts.skipHistory) {
+          const step = name === 'lesson' ? (getLessonProgress().currentStep || 0) : 0;
+          pushNavState({ view: name, lessonId: state.activeLessonId, step, modal: null });
+        }
         if (name === 'lessons') renderLessonsList();
-        if (name === 'lesson') renderLessonView();
-        if (name !== 'welcome') ensureHistoryGuard();
+        if (name === 'lesson') renderLessonView({ skipHistory: true });
       }
 
       $('brandHomeBtn').addEventListener('click', (e) => { e.preventDefault(); switchView('welcome'); });
@@ -1110,16 +1120,22 @@
 
       function openExplanationModal() {
         if (isPlaying) stopAutoplay();
-        closeZoomModal();
+        const fromZoom = !zoomModal.hidden;
+        if (fromZoom) { svgTouchZone.appendChild(tlsSvg); zoomModal.hidden = true; }
         const steps = getActiveSteps(), cur = getLessonProgress().currentStep || 0;
         populateExplainModal(steps[cur], steps.length);
         explanationModal.hidden = false;
+        try {
+          const st = { view: 'lesson', lessonId: state.activeLessonId, step: cur, modal: 'explain', hasBase: true };
+          if (fromZoom) history.replaceState(st, '');
+          else history.pushState(st, '');
+        } catch {}
         $('closeExplainModalBtn').focus();
       }
 
       function openNetSecReviewCard() {
         if (isPlaying) stopAutoplay();
-        closeZoomModal();
+        const cur = getLessonProgress().currentStep || 0;
         $('modalStepTag').textContent = '📋 بطاقة مراجعة سريعة (فاهم مش حافظ)';
         $('modalStepTitle').textContent = 'ملخص تصميم أمان الشبكات في سطر واحد لكل نقطة';
         $('modalStepDescription').innerHTML = NETSEC_REVIEW_CARD_HTML;
@@ -1127,17 +1143,30 @@
         $('modalPrevBtn').disabled = false;
         $('modalNextBtn').disabled = true;
         explanationModal.hidden = false;
+        pushNavState({ view: 'lesson', lessonId: state.activeLessonId, step: cur, modal: 'explain' });
         $('closeExplainModalBtn').focus();
       }
 
-      function closeExplanationModal() { explanationModal.hidden = true; }
+      function closeExplanationModal(fromPop = false) {
+        if (explanationModal.hidden) return;
+        explanationModal.hidden = true;
+        if (!fromPop && history.state && history.state.modal === 'explain') {
+          try { history.back(); } catch {}
+        }
+      }
 
       $('openExplainBtn').addEventListener('click', openExplanationModal);
-      $('closeExplainModalBtn').addEventListener('click', closeExplanationModal);
-      $('modalOkBtn').addEventListener('click', closeExplanationModal);
-      explanationModal.addEventListener('click', (e) => { if (e.target === explanationModal) closeExplanationModal(); });
-      $('modalPrevBtn').addEventListener('click', () => { const c = getLessonProgress().currentStep || 0; if (c > 0) goToStep(c - 1); });
-      $('modalNextBtn').addEventListener('click', () => { const s = getActiveSteps(), c = getLessonProgress().currentStep || 0; if (c < s.length - 1) goToStep(c + 1); });
+      $('closeExplainModalBtn').addEventListener('click', () => closeExplanationModal(false));
+      $('modalOkBtn').addEventListener('click', () => closeExplanationModal(false));
+      explanationModal.addEventListener('click', (e) => { if (e.target === explanationModal) closeExplanationModal(false); });
+      $('modalPrevBtn').addEventListener('click', () => {
+        const c = getLessonProgress().currentStep || 0;
+        if (c > 0) { goToStep(c - 1, { skipHistory: true }); try { history.replaceState({ ...history.state, step: c - 1 }, ''); } catch {} }
+      });
+      $('modalNextBtn').addEventListener('click', () => {
+        const s = getActiveSteps(), c = getLessonProgress().currentStep || 0;
+        if (c < s.length - 1) { goToStep(c + 1, { skipHistory: true }); try { history.replaceState({ ...history.state, step: c + 1 }, ''); } catch {} }
+      });
 
       function openZoomModal() {
         const steps = getActiveSteps(), cur = getLessonProgress().currentStep || 0;
@@ -1146,19 +1175,28 @@
         $('zoomNextBtn').disabled = cur === steps.length - 1;
         zoomSvgHost.appendChild(tlsSvg);
         zoomModal.hidden = false;
+        pushNavState({ view: 'lesson', lessonId: state.activeLessonId, step: cur, modal: 'zoom' });
         $('closeZoomModalBtn').focus();
       }
-      function closeZoomModal() {
-        if (!zoomModal.hidden) {
-          svgTouchZone.appendChild(tlsSvg);
-          zoomModal.hidden = true;
+      function closeZoomModal(fromPop = false) {
+        if (zoomModal.hidden) return;
+        svgTouchZone.appendChild(tlsSvg);
+        zoomModal.hidden = true;
+        if (!fromPop && history.state && history.state.modal === 'zoom') {
+          try { history.back(); } catch {}
         }
       }
       $('openZoomBtn').addEventListener('click', openZoomModal);
-      $('closeZoomModalBtn').addEventListener('click', closeZoomModal);
-      zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) closeZoomModal(); });
-      $('zoomPrevBtn').addEventListener('click', () => { const c = getLessonProgress().currentStep || 0; if (c > 0) { stopAutoplay(); goToStep(c - 1); } });
-      $('zoomNextBtn').addEventListener('click', () => { const s = getActiveSteps(), c = getLessonProgress().currentStep || 0; if (c < s.length - 1) { stopAutoplay(); goToStep(c + 1); } });
+      $('closeZoomModalBtn').addEventListener('click', () => closeZoomModal(false));
+      zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) closeZoomModal(false); });
+      $('zoomPrevBtn').addEventListener('click', () => {
+        const c = getLessonProgress().currentStep || 0;
+        if (c > 0) { stopAutoplay(); goToStep(c - 1, { skipHistory: true }); try { history.replaceState({ ...history.state, step: c - 1 }, ''); } catch {} }
+      });
+      $('zoomNextBtn').addEventListener('click', () => {
+        const s = getActiveSteps(), c = getLessonProgress().currentStep || 0;
+        if (c < s.length - 1) { stopAutoplay(); goToStep(c + 1, { skipHistory: true }); try { history.replaceState({ ...history.state, step: c + 1 }, ''); } catch {} }
+      });
       $('zoomExplainBtn').addEventListener('click', openExplanationModal);
 
       function renderNarrative(step, total) {
@@ -1227,7 +1265,7 @@
           foot.innerHTML = `<button type="button" class="ctrl-btn" id="qRetryBtn">↺ إعادة الاختبار</button>
             <button type="button" class="ctrl-btn primary" id="qDoneBtn">العودة للدروس ✔</button>`;
           $('qRetryBtn').addEventListener('click', () => { quizState = { idx: 0, score: 0, answered: false }; renderQuizQuestion(); });
-          $('qDoneBtn').addEventListener('click', () => { closeQuizModal(); switchView('lessons'); });
+          $('qDoneBtn').addEventListener('click', () => { closeQuizModal(true); switchView('lessons'); });
           return;
         }
         const item = qs[quizState.idx];
@@ -1258,17 +1296,23 @@
       }
       function openQuizModal() {
         if (isPlaying) stopAutoplay();
-        closeExplanationModal(); closeZoomModal();
+        hideAllModalsUI();
         quizState = { idx: 0, score: 0, answered: false };
         renderQuizQuestion();
         quizModal.hidden = false;
+        pushNavState({ view: 'lesson', lessonId: state.activeLessonId, step: getLessonProgress().currentStep || 0, modal: 'quiz' });
         $('closeQuizModalBtn').focus();
       }
-      function closeQuizModal() { quizModal.hidden = true; }
+      function closeQuizModal(fromPop = false) {
+        if (quizModal.hidden) return;
+        quizModal.hidden = true;
+        if (!fromPop && history.state && history.state.modal === 'quiz') {
+          try { history.back(); } catch {}
+        }
+      }
       $('topbarQuizBtn').addEventListener('click', openQuizModal);
-      $('closeQuizModalBtn').addEventListener('click', closeQuizModal);
-      quizModal.addEventListener('click', (e) => { if (e.target === quizModal) closeQuizModal(); });
-
+      $('closeQuizModalBtn').addEventListener('click', () => closeQuizModal(false));
+      quizModal.addEventListener('click', (e) => { if (e.target === quizModal) closeQuizModal(false); });
       /* =========================================================
          6. LESSON 1 SVG (HTTPS / TLS)
       ========================================================= */
@@ -1901,13 +1945,18 @@
       /* =========================================================
          9. LESSON ORCHESTRATION, AUTOPLAY, SWIPE & KEYS
       ========================================================= */
-      function goToStep(idx) {
+      function goToStep(idx, opts = {}) {
         const steps = getActiveSteps(), prog = getLessonProgress();
         const c = Math.max(0, Math.min(steps.length - 1, idx));
+        const changed = prog.currentStep !== c;
         prog.currentStep = c;
         if (!prog.completedSteps.includes(c)) prog.completedSteps.push(c);
         prog.completed = prog.completedSteps.length >= steps.length;
         saveState();
+
+        if (!opts.skipHistory && changed) {
+          pushNavState({ view: 'lesson', lessonId: state.activeLessonId, step: c, modal: null });
+        }
 
         renderStepper(c);
         renderNarrative(steps[c], steps.length);
@@ -1919,10 +1968,10 @@
         $('mobNextBtn').innerHTML = c === steps.length - 1 ? 'تم الفهم ✔' : 'التالي ⬅';
       }
 
-      function renderLessonView() {
+      function renderLessonView(opts = {}) {
         const lesson = getActiveLesson();
         $('activeLessonTitle').textContent = lesson.title;
-        goToStep(getLessonProgress(lesson.id).currentStep || 0);
+        goToStep(getLessonProgress(lesson.id).currentStep || 0, opts);
       }
 
       function stopAutoplay() {
@@ -2027,44 +2076,71 @@
         else if (e.code === 'KeyF') { e.preventDefault(); zoomModal.hidden ? openZoomModal() : closeZoomModal(); }
       });
 
-      window.addEventListener('popstate', () => {
-        if (!explanationModal.hidden) {
-          closeExplanationModal();
-          ensureHistoryGuard();
-          return;
-        }
-        if (!zoomModal.hidden) {
-          closeZoomModal();
-          ensureHistoryGuard();
-          return;
-        }
-        if (!quizModal.hidden) {
-          closeQuizModal();
-          ensureHistoryGuard();
-          return;
-        }
-        if (state.currentView === 'lesson') {
-          stopAutoplay();
-          const cur = getLessonProgress().currentStep || 0;
-          if (cur > 0) {
-            goToStep(cur - 1);
-            ensureHistoryGuard();
-          } else {
-            switchView('lessons');
+      document.addEventListener('pointerdown', () => {
+        try {
+          if (state.currentView !== 'welcome' && (!history.state || !history.state.hasBase)) {
+            const cur = getLessonProgress().currentStep || 0;
+            const prev = state.currentView === 'lesson' ? 'lessons' : 'welcome';
+            history.replaceState({ view: prev, lessonId: state.activeLessonId, step: 0, modal: null, hasBase: true }, '');
+            history.pushState({ view: state.currentView, lessonId: state.activeLessonId, step: cur, modal: null, hasBase: true }, '');
           }
+        } catch {}
+      }, { once: true, capture: true });
+
+      window.addEventListener('popstate', (e) => {
+        const target = e.state;
+        if (!target || !target.view) return;
+
+        if (target.modal === 'explain') {
+          closeZoomModal(true); closeQuizModal(true);
+          const steps = getActiveSteps(), cur = getLessonProgress().currentStep || 0;
+          populateExplainModal(steps[cur], steps.length);
+          explanationModal.hidden = false;
           return;
         }
-        if (state.currentView === 'lessons') {
-          switchView('welcome');
+        if (target.modal === 'zoom') {
+          closeExplanationModal(true); closeQuizModal(true);
+          const steps = getActiveSteps(), cur = getLessonProgress().currentStep || 0;
+          $('zoomStepLabel').textContent = `${steps[cur].tag} — ${steps[cur].title}`;
+          zoomSvgHost.appendChild(tlsSvg);
+          zoomModal.hidden = false;
+          return;
+        }
+        if (target.modal === 'quiz') {
+          closeExplanationModal(true); closeZoomModal(true);
+          quizModal.hidden = false;
+          return;
+        }
+
+        hideAllModalsUI();
+
+        if (target.view !== state.currentView) {
+          if (target.lessonId) state.activeLessonId = target.lessonId;
+          if (target.view === 'lesson' && typeof target.step === 'number') {
+            getLessonProgress(state.activeLessonId).currentStep = target.step;
+          }
+          switchView(target.view, { skipHistory: true });
+          return;
+        }
+
+        if (target.view === 'lesson' && typeof target.step === 'number') {
+          stopAutoplay();
+          if (target.step !== (getLessonProgress().currentStep || 0)) {
+            goToStep(target.step, { skipHistory: true });
+          }
         }
       });
 
       /* =========================================================
          10. BOOTSTRAP
       ========================================================= */
-      try { history.replaceState({ appGuard: 0 }, '', '#welcome'); } catch {}
+      try {
+        const startView = state.currentView || 'welcome';
+        const startStep = startView === 'lesson' ? (getLessonProgress().currentStep || 0) : 0;
+        history.replaceState({ view: startView, lessonId: state.activeLessonId, step: startStep, modal: null }, '');
+      } catch {}
       applyTheme(state.theme || 'dark');
-      switchView(state.currentView || 'welcome');
+      switchView(state.currentView || 'welcome', { skipHistory: true });
     })();
   </script>
 </body>
